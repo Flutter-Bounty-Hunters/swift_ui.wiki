@@ -12,7 +12,7 @@ Despite how different this code looks from typical Flutter code, it's purely sty
 
 ```dart
 Padding(
-  padding: StandardPadding.vertical,
+  StandardPadding.vertical,
   child: Bold(
     child: Text("Bold text"),
   ),
