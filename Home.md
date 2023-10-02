@@ -6,3 +6,7 @@ The `swift_ui` package aims to provide APIs that look and behave in a similar fa
  * [How to name Swift UI widgets](how-to-name-swift-ui-widgets)
  * [Swift UI modifier methods](swift-ui-modifier-methods)
 
+### Unique Swift UI behaviors in Flutter
+Swift UI includes some behaviors that don't typically exist in Flutter code. This section describes such behaviors and how they might be implemented in Flutter.
+
+ * [Modifier methods that change ancestors](modifier-methods-that-change-ancestors)
