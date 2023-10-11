@@ -2,7 +2,7 @@ Swift UI includes a concept called "modifier methods". Modifier methods are used
  * First, they're called on a view to adjust the styles of that view, e.g., bold text, padding, frame size. 
  * Second, they're used to configure ancestor views, e.g., changing the page title from deep down in the view tree.
 
-The `swift_ui` package doesn't use modifier methods. [Here's why]()
+The `swift_ui` package doesn't use modifier methods. [Here's why](Swift-UI-Modifier-Methods)
 
 Without modifier methods, the `swift_ui` package needs approaches to accomplish the same goals by way of Flutter's traditional widget composition system. This post describes how to do that.
 
