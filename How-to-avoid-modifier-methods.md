@@ -11,13 +11,44 @@ Wherever Swift UI styles, sizes, and positions content with modifier methods, th
 
 The following examples demonstrate ways in which Swift UI code might be ported to Flutter within the `swift_ui` package.
 
+**Example 1**
 ```swift
-// TODO: swift UI example
+Text("Turtle Rock")
+  .font(.title)
+  .foregroundColor(.green)
 ```
 
 ```dart
-// TODO: hypothetical Flutter version
+// Hypothetical widget version
+ForegroundColor(
+  Colors.green,
+  child: Font(
+    Labels.title,
+    child: Text("Turtle Rock"),
+  ),
+);
 ```
+
+**Example 2**
+```swift
+Ellipse()
+  .fill(Color.purple)
+  .frame(width: 200, height: 100)
+```
+
+```dart
+// Hypothetical widget version
+Frame(
+  width: 200,
+  height: 100,
+  child: Fill(
+    Colors.purple,
+    child: Ellipse(),
+  ),
+);
+```
+
+Note: At first glance, the widget code feels a lot more verbose. This is largely the result of Flutter's style of placing one property per line, combined with the convention of giving child widgets a property named `child`. In practice, when working with the complexity of a real UI project, this difference in verbosity is negligible. It's only a concern in very small snippets like this.
 
 ## Changing ancestor UX
 One of the more unusual behaviors in Swift UI is the use of modifier methods to change the UX of ancestors. A common example the use of a modifier method deep down in a view tree to change the title in the navigation bar.
