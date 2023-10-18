@@ -49,8 +49,96 @@ ContextMenu() {
     }
 }
 ```
+In the above example, we're providing children to the `ContextMenu`. The closure `{}`, which follows `ContextMenu()`, is actually an argument that's passed into `ContextMenu()`.
 
 The ability to pass a closure as an argument, while declaring the closure AFTER the invocation, is a Swift language feature. It's called [Escaping Closures](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/#Escaping-Closures)
+
+## Composition with "modifier methods" instead of widgets
+Sometimes Swift UI code composes `View`s within `View`s in a manner that's very similar to Flutter.
+
+```swift
+ContextMenu() {
+    Text("Cut")
+    Text("Copy")
+    Text("Paste")
+    if isSymbol {
+        Text("Jump to Definition")
+    }
+}
+```
+
+However, most of the time, Swift UI code uses a different approach to compose `View`s, as well as configuration settings. This other approach is called "modifier methods". Modifier methods are methods called on a `View`.
+
+```swift
+content
+  .font(.caption2)
+  .padding(10)
+  .overlay(
+    RoundedRectangle(cornerRadius: 15)
+      .stroke(lineWidth: 1)
+  )
+  .foregroundColor(Color.blue)
+```
+
+For the most part, modifier methods are little more than a stylistic paradigm choice. They accomplish the same or similar results as `View` composition, but with a different order of operations.
+
+Let's demonstrate the interchangeable nature of `View` composition and modifier methods [borrowing an example](https://www.swiftbysundell.com/articles/swiftui-views-versus-modifiers/)
+
+Consider a situation where we'd like to implement the concept of a "featured label". 
+
+Here's a featured label implemented with `View` composition:
+
+```swift
+struct FeaturedLabel: View {
+    var text: String
+
+    var body: some View {
+        HStack {
+            Image(systemName: "star")
+            Text(text)
+        }
+        .foregroundColor(.orange)
+        .font(.headline)
+    }
+}
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            // View-based version:
+            FeaturedLabel(text: "Hello, world!")
+        }
+    }
+}
+```
+
+Here's a featured label implemented as a modifier method:
+
+```swift
+extension View {
+    func featured() -> some View {
+        HStack {
+            Image(systemName: "star")
+            self
+        }
+        .foregroundColor(.orange)
+        .font(.headline)
+    }
+}
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            // Modifier-based version:
+            Text("Hello, world!").featured()
+        }
+    }
+}
+```
+
+As you can see, the same result is achieved in both cases.
+
+There may be some use-cases which are easier to implement with modifier methods, but in general these two approaches differ only in stylistic preference.
 
 ## System Icons
 Many Swift UI examples include string references to system icons, e.g., `"tray.and.arrow.down.fill"`. You might wonder where you can find a list of all such icons.
