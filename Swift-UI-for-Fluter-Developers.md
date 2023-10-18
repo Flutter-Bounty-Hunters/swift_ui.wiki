@@ -37,7 +37,7 @@ ContextMenu(
 );
 ```
 
-In Swift UI, properties aren't used at all to compose `View`s within `View`s. Instead, Swift UI uses trailing closures, which are expected to produce one or more `View`s. These closures are called `ViewBuilder`s.
+In Swift UI, a special language feature is used to make it seem like no property is used at all to compose `View`s within `View`s. Swift UI uses trailing closures, which are expected to produce one or more `View`s. These closures are called `ViewBuilder`s.
 
 ```swift
 ContextMenu() {
