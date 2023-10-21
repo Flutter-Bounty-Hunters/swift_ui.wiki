@@ -76,19 +76,6 @@ To maximize similarity to Swift UI, while also maximizing readability and conven
 **Proposed approach to direct text styling:**
 ```dart
 Text(
-  "Hello, world", {
-    SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
-    bold,
-    italic,
-    strikethrough.with(Color.red),
-    underline.with(Color.purple),
-  }
-);
-```
-
-Alternative option:
-```dart
-Text(
   "Hello, world", 
   stye: TextStyle(
     font: SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
@@ -112,24 +99,6 @@ Bold(
 ```
 
 **Proposed approach to multi-value group styling:**
-```dart
-GroupTextStyle(
-  VStack([
-    Text("One"),
-    Text("Two"),
-    Text("Three"),
-  ]),
-  {
-    SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
-    bold,
-    italic,
-    strikethrough.with(Color.red),
-    underline.with(Color.purple),
-  },
-);
-```
-
-Alternative option:
 ```dart
 GroupTextStyle(
   VStack([
