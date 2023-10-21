@@ -113,24 +113,30 @@ Bold(
 
 **Proposed approach to multi-value group styling:**
 ```dart
-GroupTextStyle({
+GroupTextStyle(
+  VStack([
+    Text("One"),
+    Text("Two"),
+    Text("Three"),
+  ]),
+  {
     SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
     bold,
     italic,
     strikethrough.with(Color.red),
     underline.with(Color.purple),
   },
-  VStack([
-    Text("One"),
-    Text("Two"),
-    Text("Three"),
-  ]),
 );
 ```
 
 Alternative option:
 ```dart
 GroupTextStyle(
+  VStack([
+    Text("One"),
+    Text("Two"),
+    Text("Three"),
+  ]),
   style: TextStyle(
     font: SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
     bold: true,
@@ -138,11 +144,6 @@ GroupTextStyle(
     strikethrough: Strikethrough(Color.red),
     underline: Underline(Color.purple),
   ),
-  VStack([
-    Text("One"),
-    Text("Two"),
-    Text("Three"),
-  ]),
 );
 ```
 
