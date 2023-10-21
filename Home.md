@@ -1,6 +1,14 @@
-Welcome! 
+<p align="center">
+  <img src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/7259036/6818ee38-c6be-4eee-807c-7d83cabe2e40"><br>
+  <span style="display:block; font-size: 34px; font-weight:bold;"><b>Swift UI</b></span><br>
+  <span style="display:block; font-size: 24;">BY FLUTTER</span><br><br>
+  <p align="center">A Flutter port of the Swift UI toolkit.</p>
+</p>
+<br><br>
 
-The `swift_ui` package is a clone of Swift UI user experiences in Flutter.
+Welcome to the `swift_ui` package!
+
+Please browse the various posts in this Wiki to learn about the project and also learn how to contribute.
 
 # Getting Started
 Please see the project's high-level [guiding principles](Guiding-Principles)
