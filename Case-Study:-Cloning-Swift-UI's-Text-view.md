@@ -6,7 +6,7 @@ While the `Text` view is a fundamental piece of Swift UI, it doesn't implement a
 The issue ticket includes some specification analysis, but we'll replicate that analysis here.
 
 ### Constructors
-A perpetual challenge when cloning Swift UI is dealing with Swift UI initializers. Swift UI, similar to many other languages, supports method overloading. This means methods, such as initializers, can declare different groups of parameters, without defining separate names. For example, here are few `Text` initializers from Swift UI:
+A perpetual challenge when cloning Swift UI is dealing with Swift UI initializers. Swift UI, similar to many other languages, supports method overloading. This means methods, such as initializers, can declare different groups of parameters, without defining separate names. For example, here are a few `Text` initializers from Swift UI:
 
 ```
 init(LocalizedStringKey, tableName: String?, bundle: Bundle?, comment: StaticString?)
@@ -22,7 +22,7 @@ init(verbatim: String)
 Creates a text view that displays a string literal without localization.
 ```
 
-Notice that each of these initializers are defined via `init()`. They don't have different names. Dart can't do this, so the `swift_ui` package needs to use named parameters to support such situations.
+Notice that each of these initializers are defined via `init()`. They don't have different names. Dart can't do this, so the `swift_ui` package needs to use named constructors to support such situations.
 
 At the time of cloning the `Text` view, this package lacked a number of concepts, such as a `swift_ui` package version of `LocalizedStringKey` and `LocalizedStringResource`. It's unclear whether those will be implemented, or how. But, to be safe, the initial implementation should include constructors for those cases. We can delete them later, if we don't need them.
 
