@@ -116,6 +116,15 @@ GroupTextStyle(
 );
 ```
 
+Notice that this proposal includes three different ways to achieve text styles. It implies that the `swift_ui` package must implement:
+
+* A `style` property in every `Text` widget constructor
+* A `GroupTextStyle` `InheritedWidget`
+* An `InheritedWidget` for every individual style: `Bold`, `Italic`, `Strikethrough`, `Underline`, etc.
+
+### Porting localization
+TODO
+
 <br>
 <br>
 <br>
