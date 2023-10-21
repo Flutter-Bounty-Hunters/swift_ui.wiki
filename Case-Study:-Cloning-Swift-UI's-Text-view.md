@@ -113,7 +113,7 @@ Bold(
 
 **Proposed approach to multi-value group styling:**
 ```dart
-TextStyle({
+GroupTextStyle({
     SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
     bold,
     italic,
@@ -130,7 +130,7 @@ TextStyle({
 
 Alternative option:
 ```dart
-TextStyle(
+GroupTextStyle(
   style: TextStyle(
     font: SystemFont(size: 18, weight: SystemFont.light, design: SystemFont.serif),
     bold: true,
