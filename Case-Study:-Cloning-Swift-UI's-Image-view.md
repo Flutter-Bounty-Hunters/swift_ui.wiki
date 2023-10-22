@@ -39,4 +39,29 @@ SwiftUiImagePath(
 );
 ```
 
-TODO: continue write-up
+To let the user skip the image extension, we need to inspect all assets available in the asset bundle. Flutter doesn't appear to provide any direct way to query the assets, but here's a supposed workaround: [https://stackoverflow.com/questions/68862225/flutter-how-to-get-all-files-from-assets-folder-in-one-list](). In addition to that workaround for querying assets, the `Image` widget needs to maintain a list of supported extensions. Furthermore, if multiple images exist with the same name, the `Image` widget either needs to document its priority selection process, or throw an exception.
+
+## Bundle Selection
+The `Image` widget should make it possible to provide a desired bundle to search for the given image.
+
+## System Images
+iOS includes various "system images". The `Image` widget should support displaying a system image by name.
+
+```swift
+Image(systemName: "swift")
+  .resizable()
+  .scaledToFit()
+  .frame(width: 200, height: 200)
+```
+
+## Image from custom rendering
+The `Image` widget should include a constructor that takes a custom renderer.
+
+```swift
+[init(size: CGSize, label: Text?, opaque: Bool, colorMode: ColorRenderingMode, renderer: (inout GraphicsContext) -> Void)](https://developer.apple.com/documentation/swiftui/image/init(size:label:opaque:colormode:renderer:))
+Initializes an image of the given size, with contents provided by a custom rendering closure.
+```
+
+## Spec'ing the `Image` widget
+TODO
+
