@@ -120,4 +120,4 @@ Image.fromRenderer(
   this.colorMode, // The working color space and storage format of the image. Defaults 
                   // to ColorRenderingMode.nonLinear.
 );
-``
+```
