@@ -63,5 +63,61 @@ Initializes an image of the given size, with contents provided by a custom rende
 ```
 
 ## Spec'ing the `Image` widget
-TODO
+The `Image` widget should implement the following APIs.
 
+**From an asset by name, labeled:**
+```dart
+Image(
+  this.assetName,     // name of image file, also "label" value if no label is provided
+  this.bundle,        // (optional) bundle to find the image asset
+  this.label,         // (optional) accessibility label
+  // -- following apply to most/all other configurations --
+  this.orientation,   // (optional) image orientation (rotated, mirrored, flipped, etc)
+  this.resizable,     // (optional) Sets the mode by which SwiftUI resizes an image to fit its space.
+  this.antialiased,   // (optional) Specifies whether SwiftUI applies antialiasing when rendering the image.
+  this.renderingMode, // (optional) Whether to replace transparent pixels with foreground color
+  this.interpolation, // (optional) Specifies the current level of quality for rendering an image that requires interpolation.
+  this.allowedDynamicRange, // (optional) The allowed dynamic range for the view
+);
+```
+
+**From an asset by name, decorative (unlabeled):**
+```dart
+Image.decorative(
+  this.assetName,     // name of image file, also "label" value if no label is provided
+  this.bundle,        // (optional) bundle to find the image asset
+  // -- add other common properties --
+);
+```
+
+
+**From a system image:**
+```dart
+Image.system(
+  this.systemImageName, // name of the system image, i.e., SF Symbol, e.g., "trash.square.fill"
+  this.label,           // (optional) accessibility label
+  this.variableValue,   // (optional) system symbol customization value
+  // -- add other common properties --
+);
+```
+
+**From a dart:ui Image:**
+```dart
+Image.fromImage(
+  this.memoryImage,
+);
+```
+
+**From a custom painter:**
+```dart
+Image.fromRenderer(
+  this.renderer,  // The custom painter that renders the image
+  this.size,      // The size of the rendered image
+  this.label,     // (optional) accessibility label
+  this.opaque,    // A Boolean value that indicates whether the image is fully opaque. 
+                  // This may improve performance when true. Don’t render non-opaque 
+                  // pixels to an image declared as opaque. Defaults to false.
+  this.colorMode, // The working color space and storage format of the image. Defaults 
+                  // to ColorRenderingMode.nonLinear.
+);
+``
