@@ -11,6 +11,8 @@ To implement the Swift UI version, we can probably parse the asset manifest ours
 
 Flutter should provide a stable API for querying available assets.
 
+Flutter issue: https://github.com/flutter/flutter/issues/137043
+
 ### Localizing strings
 Swift UI localizes values at runtime. For example, using "pencil" as the `label` for an `Image`, and an app running in a Spanish locale, the image will be given an accessibility label of "lápiz". 
 
@@ -19,3 +21,5 @@ This feature conflicts with Flutter's current way of handling localization, whic
 As a temporary solution, we might be able to read the `.arb` file and index it ourselves.
 
 There's a Flutter issue to provide key'ed localization at runtime: https://github.com/flutter/flutter/issues/105672
+
+Flutter issue: https://github.com/flutter/flutter/issues/105672
