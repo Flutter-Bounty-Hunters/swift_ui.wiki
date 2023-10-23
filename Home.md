@@ -15,6 +15,13 @@ Please see the project's high-level [guiding principles](Guiding-Principles)
 
 Before contributing, please see the project's [technical guidance](Technical-Guidance)
 
+# Learn How to Clone Swift UI with Case Studies
+To help contributors get in the right mindset for cloning Swift UI to Flutter, the following case studies are available, which describe how some of the clones in this package were analyzed and implemented.
+
+[`Image` view](https://github.com/Flutter-Bounty-Hunters/swift_ui/wiki/Case-Study:-Cloning-Swift-UI's-Image-view)
+
+[`Text` view](https://github.com/Flutter-Bounty-Hunters/swift_ui/wiki/Case-Study:-Cloning-Swift-UI's-Text-view)
+
 # Logging Flutter issues
 Flutter should be able to produce the same UX as Swift UI, with roughly the same level of complexity. If this effort finds that Flutter lacks certain features, or makes certain tasks overly difficult, those details should be filed as Flutter issues, and also described here: 
 
