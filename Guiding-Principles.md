@@ -1,4 +1,4 @@
-This document describes high-level principles, which should guide design and implementation decisions for the `swift_ui` package. See [technical guidance] for specific technical decisions related to these principles.
+This document describes high-level principles, which should guide design and implementation decisions for the `swift_ui` package. See [technical guidance](Technical-Guidance) for specific technical decisions related to these principles.
 
 ## An exact UX clone, an approximate API clone
 The most important goal for the `swift_ui` package is to paint the same pixels, handle the same gestures, process the same text input, and produce the same motion as Swift UI. To the extent possible, the `swift_ui` package would like to clone those details EXACTLY.
