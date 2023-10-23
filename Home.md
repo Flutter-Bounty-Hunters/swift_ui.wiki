@@ -15,3 +15,7 @@ Please see the project's high-level [guiding principles](Guiding-Principles)
 
 Before contributing, please see the project's [technical guidance](Technical-Guidance)
 
+# Logging Flutter issues
+Flutter should be able to produce the same UX as Swift UI, with roughly the same level of complexity. If this effort finds that Flutter lacks certain features, or makes certain tasks overly difficult, those details should be filed as Flutter issues, and also described here: 
+
+https://github.com/Flutter-Bounty-Hunters/swift_ui/wiki/Flutter-Issues-and-Missing-Features
