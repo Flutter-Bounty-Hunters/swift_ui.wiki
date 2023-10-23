@@ -57,6 +57,15 @@ Image(systemName: "swift")
 ### Image from custom rendering
 The `Image` widget should include a constructor that takes a custom renderer.
 
+### Localizing image labels
+By default, a Swift UI `Image` interprets the image name, e.g., "logo", as a label that's localized. For example, if the image asset is called "pencil" and the app is running in a Spanish locale, the image will be given an accessibility label of "lápiz". The label can also be set explicitly with the `label` property. In both cases, the value, which is localized, isn't known until run-time.
+
+This feature conflicts with Flutter's current way of handling localization, which expects developers to request compile-time values, e.g., `MaterialLocalizations.of(context).pencil`.
+
+As a temporary solution, we might be able to read the `.arb` file and index it ourselves.
+
+There's a Flutter issue to provide key'ed localization at runtime: https://github.com/flutter/flutter/issues/105672
+
 ```swift
 [init(size: CGSize, label: Text?, opaque: Bool, colorMode: ColorRenderingMode, renderer: (inout GraphicsContext) -> Void)](https://developer.apple.com/documentation/swiftui/image/init(size:label:opaque:colormode:renderer:))
 Initializes an image of the given size, with contents provided by a custom rendering closure.
