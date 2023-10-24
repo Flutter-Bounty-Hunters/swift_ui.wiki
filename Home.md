@@ -13,6 +13,8 @@ Welcome to the `swift_ui` package!
 Please browse the various posts in this Wiki to learn about the project and also learn how to contribute.
 
 # Getting Started
+Learn the [motivation for this package](Motivation-for-this-Package)
+
 Please see the project's high-level [guiding principles](Guiding-Principles)
 
 Before contributing, please see the project's [technical guidance](Technical-Guidance)
