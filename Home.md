@@ -32,4 +32,4 @@ Flutter should be able to produce the same UX as Swift UI, with roughly the same
 https://github.com/Flutter-Bounty-Hunters/swift_ui/wiki/Flutter-Issues-and-Missing-Features
 
 # UX Leads
-[Introduction](UX-Leads:-Introduction-to-the-Role) for all UX Leads.
+[Introduction](https://github.com/Flutter-Bounty-Hunters/swift_ui/wiki/UX-Leads:-Introduction-to-the-Role) for all UX Leads.
