@@ -9,6 +9,8 @@
 
 Welcome to the `swift_ui` package!
 
+_This package is not affiliated with Apple or any Apple technologies._
+
 Please browse the various posts in this Wiki to learn about the project and also learn how to contribute.
 
 # Getting Started
