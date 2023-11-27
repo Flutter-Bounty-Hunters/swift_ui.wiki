@@ -41,4 +41,4 @@ Whichever UX Lead finishes the specification should work with the Tech Lead to [
 ## Review the Pull Request
 Once a developer thinks he/she has completed work on an issue ticket, the developer will post a [Pull Request](https://github.com/Flutter-Bounty-Hunters/swift_ui/pulls) for review.
 
-Pull Request reviews required both a UX review and a technical review. Relevant UX Leads should review each Pull Request, first, to ensure that the code results in the desired visuals and behaviors. Once the UX details are reviewed and approved, the Tech Lead will review the Pull Request for final approval and merge.
+Pull Request reviews require both a UX review and a technical review. Relevant UX Leads should review each Pull Request, first, to ensure that the code results in the desired visuals and behaviors. Once the UX details are reviewed and approved, the Tech Lead will review the Pull Request for final approval and merge.
