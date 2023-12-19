@@ -2,8 +2,88 @@
 
 https://developer.apple.com/documentation/swiftui/text/
 
-## Typography
-TODO (Jonathan):
+## Typography [TODO: Jonathan]
+
+The goal of the Flutter `Text` widget is to be a near pixel-perfect replica of SwiftUI's `Text` view. For typography that means that the font, size, text decorations, and alignments should be visually indistinguishable from what Swift UI gives. 
+
+To familiarize yourself with typography in Apple, view the following resources:
+
+- [Meet the expanded San Francisco font family](https://developer.apple.com/videos/play/wwdc2022/110381)
+- [The details of UI typography](https://developer.apple.com/videos/play/wwdc2020/10175)
+- [Typography docs](https://developer.apple.com/design/human-interface-guidelines/typography)
+
+As you implement the API, take into account the following topics:
+
+### Font
+
+If no font is specified, the Text widget should use the default system font. On iOS this font is determined by the environment. Currently the default is San Francisco but this comes in different families:
+
+- SF Pro
+- SF Pro Rounded
+- SF Compact
+- SF Compact Rounded
+- SF Mono
+
+The family that is used is different on different device types. For example, the Pro fonts are used on iOS, iPadOS, macOS, and tvOS. However, watchOS uses the Compact fonts by default. The Flutter Text widget must display the correct font family for every device and platform when no custom font is specified by the developer.
+
+### Font design [TODO]
+
+- default
+- monospaced
+- rounded
+- serif
+
+### Font width [TODO]
+
+### Font weight [TODO]
+
+### Text size [TODO]
+
+- font point size
+- Dynamic Type
+- text scale
+- ScaledMetric
+
+### Text style [TODO]
+
+- bold
+- italic
+- underlined
+- strike-through
+- text case
+- monospaced
+- monospaced digit
+
+### Predefined text styles [TODO]
+
+- Large title
+- Title 1
+- Title 2
+- Title 3
+- Headline
+- Body
+- Callout
+- Subhead
+- Footnote
+- Caption 1
+- Caption 2
+
+### Layout [TODO]
+
+- truncation mode
+- allows tightening
+- minimum scale factor
+- baseline offset
+- kerning
+- tracking
+- flips for right-to-left layout direction
+- text alignment
+
+### Multiline text [TODO]
+
+- line limit
+- line spacing
+- multiline text alignment
 
 ## Localization
 TODO (Matteo):
