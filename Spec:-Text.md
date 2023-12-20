@@ -26,12 +26,16 @@ If no font is specified, the Text widget should use the default system font. On 
 
 The family that is used is different on different device types. For example, the Pro fonts are used on iOS, iPadOS, macOS, and tvOS. However, watchOS uses the Compact fonts by default. The Flutter Text widget must display the correct font family for every device and platform when no custom font is specified by the developer.
 
-### Font design [TODO]
+### Font design
 
-- default
-- monospaced
-- rounded
-- serif
+There are four choices for font design:
+
+- `default`: SF Pro font.
+- `rounded`: SF Pro Rounded font.
+- `serif`: New York font.
+- `monospaced`: SF mono font.
+
+<img width="232" alt="font designs" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/88194dd6-60e8-485c-b6e6-577eaa16d0c1">
 
 ### Font width [TODO]
 
