@@ -39,7 +39,21 @@ There are four choices for font design:
 
 ### Font width [TODO]
 
-### Font weight [TODO]
+### Font weight
+
+Fonts have the following weights defined in order of increasing thickness:
+
+- `ultraLight`
+- `thin`
+- `light`
+- `regular`
+- `medium`
+- `semibold`
+- `bold`
+- `heavy`
+- `black`
+
+<img width="169" alt="font weights" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9c9c6200-f673-4f80-810e-927cacf17ca6">
 
 ### Text size [TODO]
 
