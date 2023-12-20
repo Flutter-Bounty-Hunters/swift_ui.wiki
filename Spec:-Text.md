@@ -37,7 +37,17 @@ There are four choices for font design:
 
 <img width="232" alt="font designs" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/88194dd6-60e8-485c-b6e6-577eaa16d0c1">
 
-### Font width [TODO]
+### Font width
+
+Fonts have the following weights defined in order of increasing thickness. The height for all of these is the same.
+
+- compressed
+- condensed
+- standard
+- expanded
+
+<img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
+
 
 ### Font weight
 
