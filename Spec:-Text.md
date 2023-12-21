@@ -39,7 +39,7 @@ There are four choices for font design:
 
 ### Font width
 
-Fonts have the following weights defined in order of increasing thickness. The height for all of these is the same.
+Fonts have the following widths defined in order of increasing thickness. The height for all of these is the same.
 
 - `compressed`
 - `condensed`
