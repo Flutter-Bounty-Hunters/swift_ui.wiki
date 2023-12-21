@@ -41,10 +41,10 @@ There are four choices for font design:
 
 Fonts have the following weights defined in order of increasing thickness. The height for all of these is the same.
 
-- compressed
-- condensed
-- standard
-- expanded
+- `compressed`
+- `condensed`
+- `standard`
+- `expanded`
 
 <img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
@@ -72,15 +72,23 @@ Fonts have the following weights defined in order of increasing thickness:
 - text scale
 - ScaledMetric
 
-### Text style [TODO]
+### Text style
 
-- bold
-- italic
-- underlined
-- strike-through
-- text case
-- monospaced
-- monospaced digit
+The following styles are available to text:
+
+- `bold`
+- `italic`
+- `monospaced`: All characters have the same width.
+- `monospacedDigit`: Digits have the same width while other characters use the default font.
+- `textcase`: Text is rendered as all uppercase or lowercase regardless of the case of the underlying string.
+- `underlined`: Users can select the `color` and `pattern` of the underline decoration.
+- `strikethrough`: Users can select the `color` and `pattern` of the strikethrough decoration.
+
+<img width="380" alt="text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/dcee8f3d-8893-4ec8-a8c7-cfee09f10ef5">
+
+<img width="244" alt="underline decoration" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/51ee2c60-54f8-4efe-800f-674503057c03">
+
+<img width="250" alt="strikethrough decoration" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/291c11fa-b0c9-4a33-9324-5a2e061798cc">
 
 ### Predefined text styles [TODO]
 
