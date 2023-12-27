@@ -214,11 +214,6 @@ Text("expanded").fontWidth(.expanded)
 
 <img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
-
-
-
-### Dynamic Type [TODO]
-
 ### Text scale [TODO]
 
 - text scale
@@ -324,6 +319,95 @@ The values for weight, size, and leading vary depending on the following context
 - Platform (iOS, ipadOS, macOS, tvOS, watchOS)
 
 The specific numerical values are provided in the [SwiftUI typography specs](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications). Flutter needs to match all of these.
+
+### Dynamic Type
+
+Dynamic Type refers to text that is scaled within the based on user choice in the device's (not the app's) system settings. Dynamic type is not available on macOS, but on iOS it is available by going to Settings > Display & Brightness > Text Size. This gives you access to seven sizes, which in the [documentation](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-Dynamic-Type-sizes) are known as:
+
+- xSmall
+- Small
+- Medium
+- Large
+- xLarge
+- xxLarge
+- xxxLarge
+
+You can gain access to five additional sizes by going to Settings > Accessibility > Display & Text Size > Larger Text > Larger Accessibility Sizes. These sizes are referred to in the [documentation](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-larger-accessibility-type-sizes) as:
+
+- AX1
+- AX2
+- AX3
+- AX4
+- AX5
+
+This user setting affects all of the predefined text styles, but as an example, here is the font point size for the `body` style on iOS and ipadOS:
+
+- xSmall: 14
+- Small: 15
+- Medium: 16
+- Large: 17
+- xLarge: 19
+- xxLarge: 21
+- xxxLarge: 23
+- AX1: 28
+- AX2: 33
+- AX3: 40
+- AX4: 47
+- AX5: 53
+
+Here are images of the 12 styles:
+
+<img width="176" alt="xSmall" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/082c1ca4-a92f-440b-aeea-3efee7e58857">
+<img width="179" alt="Small" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/cfdc54cb-469f-4e7d-9967-d3929b2d97dc">
+<img width="181" alt="Medium" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/c4959f23-ca9d-4875-aadb-df6c514e7a7a">
+<img width="183" alt="Large" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/85853f28-71ae-4c76-b21e-15f26da4c3fe">
+<img width="190" alt="xLarge" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/a221c6c9-bb28-4442-b33a-d0dc197925bf">
+<img width="201" alt="xxLarge" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/749a74fb-bab0-4d67-8822-a70950394594">
+<img width="207" alt="xxxLarge" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/c72baac2-66d5-47e0-b23f-144a48244a49">
+<img width="222" alt="AX1" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/352d9f05-a589-4f3d-a7fa-25a70bf99b26">
+<img width="237" alt="AX2" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/ae5f1e6c-f23e-4018-9702-efb36bf466dd">
+<img width="252" alt="AX3" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3b49b14f-bb92-47b2-859d-7163c8b764c4">
+<img width="275" alt="AX4" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/e9a56247-704e-4b31-994f-2457abc00bb5">
+<img width="309" alt="AX5" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/e1570a17-f7b0-4ae2-8faf-243f6277abae">
+
+All of those used the same code:
+
+```swift
+Text("largeTitle").font(.largeTitle)
+Text("title").font(.title)
+Text("title2").font(.title2)
+Text("title3").font(.title3)
+Text("headline").font(.headline)
+Text("body").font(.body)
+Text("callout").font(.callout)
+Text("subheadline").font(.subheadline)
+Text("footnote").font(.footnote)
+Text("caption").font(.caption)
+Text("caption2").font(.caption2)
+```
+
+Only the Dynamic Type setting was adjusted.
+
+Dynamic Type is applied to the system font if only if you specify one of the predefined text styles. With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter. When applied, the scaling is done in relation to the `body` size, but you can select another style to scale with by using the `relativeTo` parameter. 
+
+```swift
+// Dynamic Type not applied
+Text("body")
+// Dynamic Type applied
+Text("body").font(.body)
+// Dynamic Type not applied
+Text("body").font(.system(size: 10))
+// Dynamic Type applied
+Text("body").font(.custom("arial", size: 30))
+// Dynamic Type overridden
+Text("body").font(.custom("arial", fixedSize: 30))
+// Dynamic Type applied (relative to body)
+Text("body").font(.custom("arial", size: 30, relativeTo: .body))
+// Dynamic Type applied (relative to largeTitle)
+Text("body").font(.custom("arial", size: 30, relativeTo: .largeTitle))
+```
+
+<img width="206" alt="Dynamic Type application" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/aca51d53-c880-4a76-a30d-0d9bd8ce6a09">
 
 ### Layout [TODO]
 
