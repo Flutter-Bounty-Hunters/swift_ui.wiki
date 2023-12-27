@@ -14,9 +14,9 @@ To familiarize yourself with typography in Apple, view the following resources:
 
 As you implement the API, take into account the following topics:
 
-### Font
+### Default system fonts
 
-If no font is specified, the Text widget should use the default system font. On iOS this font is determined by the environment. Currently the default is San Francisco but this comes in different families:
+If no font is specified, the `Text` widget should use the default system font. On iOS this font is determined by the environment. Currently the default is San Francisco but this comes in different families:
 
 - SF Pro
 - SF Pro Rounded
@@ -26,7 +26,23 @@ If no font is specified, the Text widget should use the default system font. On 
 
 The family that is used is different on different device types. For example, the Pro fonts are used on iOS, iPadOS, macOS, and tvOS. However, watchOS uses the Compact fonts by default. The Flutter Text widget must display the correct font family for every device and platform when no custom font is specified by the developer.
 
-[TODO: Demonstrate custom fonts]
+### Custom fonts
+
+Apple has many different system fonts that come built into to the OS. These vary depending on the platform and version. The complete list is available on the [System Fonts](https://developer.apple.com/fonts/system-fonts/) page.
+
+To select one of these fonts, use the `Font.custom` parameter on font:
+
+```swift
+Text("Arial").font(.custom("Arial", size: 30))
+Text("Chalkduster").font(.custom("Chalkduster", size: 30))
+Text("Party LET").font(.custom("Party LET", size: 30))
+Text("Snell Roundhand").font(.custom("Snell Roundhand", size: 30))
+Text("Zapfino").font(.custom("Zapfino", size: 30))
+```
+
+<img width="283" alt="Screenshot 2023-12-27 at 17 13 11" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/df150573-df17-4e51-948c-62567128185c">
+
+You can also include one of your own fonts in the app bundle. You would use it by referring to the name the same way as shown above.
 
 ### Font size
 
