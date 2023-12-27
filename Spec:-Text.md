@@ -28,6 +28,127 @@ The family that is used is different on different device types. For example, the
 
 [TODO: Demonstrate custom fonts]
 
+### Font size
+
+Font size is measured in points where points are a pixel density independent value. That is, a specific point size should have roughly the same physical size regardless of the device's screen pixel density.
+
+In SwiftUI, you set the font size like so:
+
+```swift
+Text("size 6").font(.system(size: 6))
+Text("size 7").font(.system(size: 7))
+Text("size 8").font(.system(size: 8))
+Text("size 9").font(.system(size: 9))
+Text("size 10").font(.system(size: 10))
+Text("size 11").font(.system(size: 11))
+Text("size 12").font(.system(size: 12))
+Text("size 13").font(.system(size: 13))
+Text("size 14").font(.system(size: 14))
+Text("size 15").font(.system(size: 15))
+Text("size 16").font(.system(size: 16))
+Text("size 17").font(.system(size: 17))
+Text("size 18").font(.system(size: 18))
+Text("size 19").font(.system(size: 19))
+Text("size 20").font(.system(size: 20))
+Text("size 21").font(.system(size: 21))
+Text("size 22").font(.system(size: 22))
+Text("size 23").font(.system(size: 23))
+Text("size 24").font(.system(size: 24))
+Text("size 25").font(.system(size: 25))
+Text("size 26").font(.system(size: 26))
+Text("size 27").font(.system(size: 27))
+Text("size 28").font(.system(size: 28))
+Text("size 29").font(.system(size: 29))
+Text("size 30").font(.system(size: 30))
+Text("size 31").font(.system(size: 31))
+Text("size 32").font(.system(size: 32))
+Text("size 33").font(.system(size: 33))
+Text("size 34").font(.system(size: 34))
+Text("size 35").font(.system(size: 35))
+Text("size 36").font(.system(size: 36))
+Text("size 37").font(.system(size: 37))
+Text("size 38").font(.system(size: 38))
+Text("size 39").font(.system(size: 39))
+Text("size 40").font(.system(size: 40))
+Text("size 41").font(.system(size: 41))
+Text("size 42").font(.system(size: 42))
+Text("size 43").font(.system(size: 43))
+Text("size 44").font(.system(size: 44))
+Text("size 45").font(.system(size: 45))
+Text("size 46").font(.system(size: 46))
+Text("size 47").font(.system(size: 47))
+Text("size 48").font(.system(size: 48))
+Text("size 49").font(.system(size: 49))
+Text("size 50").font(.system(size: 50))
+Text("size 51").font(.system(size: 51))
+Text("size 52").font(.system(size: 52))
+Text("size 53").font(.system(size: 53))
+Text("size 54").font(.system(size: 54))
+Text("size 56").font(.system(size: 56))
+Text("size 58").font(.system(size: 58))
+Text("size 60").font(.system(size: 60))
+Text("size 62").font(.system(size: 62))
+Text("size 64").font(.system(size: 64))
+Text("size 66").font(.system(size: 66))
+Text("size 68").font(.system(size: 68))
+Text("size 70").font(.system(size: 70))
+Text("size 72").font(.system(size: 72))
+Text("size 76").font(.system(size: 76))
+Text("size 80").font(.system(size: 80))
+Text("size 84").font(.system(size: 84))
+Text("size 88").font(.system(size: 88))
+Text("size 92").font(.system(size: 92))
+Text("size 96").font(.system(size: 96))
+```
+
+Flutter also has the notion of pixel density independent font sizes. However, it shouldn't be assumed that SwiftUI point sizes and Flutter fonts size values are the same. If any conversion needs to happen, this SwiftUI port should ensure that the `size` values produce the same sized font on the screen.
+
+<img width="361" alt="font sizes" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/22666154-66d2-48e1-bb88-4272cf26f40f">
+
+### Font weight
+
+Fonts have the following weights defined in order of increasing thickness:
+
+- `ultraLight`
+- `thin`
+- `light`
+- `regular`
+- `medium`
+- `semibold`
+- `bold`
+- `heavy`
+- `black`
+
+They are implemented in SwiftUI using `fontWeight` like so:
+
+```swift
+Text("ultraLight").fontWeight(.ultraLight)
+Text("thin").fontWeight(.thin)
+Text("light").fontWeight(.light)
+Text("regular").fontWeight(.regular)
+Text("medium").fontWeight(.medium)
+Text("semibold").fontWeight(.semibold)
+Text("bold").fontWeight(.bold)
+Text("heavy").fontWeight(.heavy)
+Text("black").fontWeight(.black)
+```
+
+Or by selecting the `weight` parameter on the font:
+
+```swift
+Text("ultraLight").font(.system(size: 30, weight: .ultraLight))
+Text("thin").font(.system(size: 30, weight: .thin))
+Text("light").font(.system(size: 30, weight: .light))
+Text("regular").font(.system(size: 30, weight: .regular))
+Text("medium").font(.system(size: 30, weight: .medium))
+Text("semibold").font(.system(size: 30, weight: .semibold))
+Text("bold").font(.system(size: 30, weight: .bold))
+Text("heavy").font(.system(size: 30, weight: .heavy))
+Text("black").font(.system(size: 30, weight: .black))
+```
+
+<img width="169" alt="font weights" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9c9c6200-f673-4f80-810e-927cacf17ca6">
+
 ### Font design
 
 There are four choices for font design:
@@ -37,7 +158,16 @@ There are four choices for font design:
 - `serif`: New York font.
 - `monospaced`: SF mono font.
 
-They are implemented in SwiftUI like so:
+They are implemented in SwiftUI using `fontDesign`:
+
+```swift
+Text("default").fontDesign(.default)
+Text("rounded").fontDesign(.rounded)
+Text("serif").fontDesign(.serif)
+Text("monospaced").fontDesign(.monospaced)
+```
+
+Or, alternatively, using the `design` parameter of the font:
 
 ```swift
 Text("default").font(.system(size: 30, design: .default))
@@ -69,40 +199,12 @@ Text("expanded").fontWidth(.expanded)
 <img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
 
-### Font weight
 
-Fonts have the following weights defined in order of increasing thickness:
 
-- `ultraLight`
-- `thin`
-- `light`
-- `regular`
-- `medium`
-- `semibold`
-- `bold`
-- `heavy`
-- `black`
+### Dynamic Type [TODO]
 
-They are implemented in SwiftUI like so:
+### Text scale [TODO]
 
-```swift
-Text("ultraLight").fontWeight(.ultraLight)
-Text("thin").fontWeight(.thin)
-Text("light").fontWeight(.light)
-Text("regular").fontWeight(.regular)
-Text("medium").fontWeight(.medium)
-Text("semibold").fontWeight(.semibold)
-Text("bold").fontWeight(.bold)
-Text("heavy").fontWeight(.heavy)
-Text("black").fontWeight(.black)
-```
-
-<img width="169" alt="font weights" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9c9c6200-f673-4f80-810e-927cacf17ca6">
-
-### Text size [TODO]
-
-- font point size
-- Dynamic Type
 - text scale
 - ScaledMetric
 
@@ -159,19 +261,53 @@ Text("dashDotDot").strikethrough(pattern: .dashDotDot)
 
 <img width="250" alt="strikethrough decoration" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/291c11fa-b0c9-4a33-9324-5a2e061798cc">
 
-### Predefined text styles [TODO]
+### Predefined text styles
 
-- Large title
-- Title 1
-- Title 2
-- Title 3
-- Headline
-- Body
-- Callout
-- Subhead
-- Footnote
-- Caption 1
-- Caption 2
+SwiftUI predefines a list of text styles for various purposes within an app:
+
+- `largeTitle`
+- `title`
+- `title2`
+- `title3`
+- `headline`
+- `body`
+- `callout`
+- `subheadline`
+- `footnote`
+- `caption1`
+- `caption2`
+
+They can be applied to a Text view like so:
+
+```swift
+Text("largeTitle").font(.largeTitle)
+Text("title").font(.title)
+Text("title2").font(.title2)
+Text("title3").font(.title3)
+Text("headline").font(.headline)
+Text("body").font(.body)
+Text("callout").font(.callout)
+Text("subheadline").font(.subheadline)
+Text("footnote").font(.footnote)
+Text("caption").font(.caption)
+Text("caption2").font(.caption2)
+```
+
+<img width="193" alt="predefined text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/59aab5e0-5aa3-4ef2-a713-bc294f0fc6be">
+
+Each of those styles are built from specific values for the following three components:
+
+- Weight
+- Size (points)
+- Leading (points)
+
+The values for weight, size, and leading vary depending on the following contexts:
+
+- Dynamic Type (xSmall, Small, Medium, Large, xLarge, xxLarge, xxxLarge)
+- Accessibility (AX) level (AX1, AX2, AX3, AX4, AX5)
+- Platform (iOS, ipadOS, macOS, tvOS, watchOS)
+
+The specific numerical values are provided in the [SwiftUI typography specs](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications). Flutter needs to match all of these.
 
 ### Layout [TODO]
 
