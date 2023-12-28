@@ -555,6 +555,44 @@ Text("Brevity is the soul of wit.")
     .allowsTightening(false)
 ```
 
+### Scaling text down to fit
+
+Another option to make text fit in a small space is to scale it down. For this you can set the `minimumScaleFactor` to a value between 0.0 and 1.0. The default is 1.0. SwiftUI then attempts to make the entire string fit by scaling down the size. But only up to a point. If the string still doesn't fit, it will be truncated.
+
+<img width="212" alt="minimumScaleFactor" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/a257ffdc-4bb6-4c90-b429-234e14a6bb9d">
+
+```swift
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .minimumScaleFactor(1.0)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .minimumScaleFactor(0.7)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .minimumScaleFactor(0.5)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .minimumScaleFactor(0.3)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .minimumScaleFactor(0.1)
+```
+
 ### Layout [TODO]
 
 - allows tightening
