@@ -593,13 +593,28 @@ Text("Brevity is the soul of wit.")
     .minimumScaleFactor(0.1)
 ```
 
+### Baseline offset
+
+The baseline is the line on which text normally sits, though some letters may go below the baseline. In the image below, you can see the "y" goes below the baseline:
+
+<img width="375" alt="baseline" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/bc356c03-7757-4860-b6dc-d34e80dced4a">
+
+In SwiftUI you can move text above or below the baseline using `baselineOffset`:
+
+```swift
+HStack() {
+    Text("lower").baselineOffset(-10)
+    Text("normal")
+    Text("higher").baselineOffset(10)
+}
+```
+
+<img width="323" alt="baselineOffset" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/4626074d-0f07-4f00-92f2-cf46e2db6f1f">
+
+### Kerning and tracking [TODO]
+
 ### Layout [TODO]
 
-- allows tightening
-- minimum scale factor
-- baseline offset
-- kerning
-- tracking
 - flips for right-to-left layout direction
 - text alignment
 
