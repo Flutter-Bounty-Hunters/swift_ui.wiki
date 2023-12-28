@@ -290,6 +290,97 @@ Text("dashDotDot").strikethrough(pattern: .dashDotDot)
 
 **Note**: Shadow is not currently implemented in SwiftUI, but will likely be implemented in the future. We could preemptively implement it in Flutter.
 
+### Foreground style
+
+You can set the text foreground style using `foregroundStyle`. This takes a `ShapeStyle`, which can be a system color:
+
+<img width="152" alt="foreground colors" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/94b8d8e0-f566-49ea-a082-38d20f3ffdfe">
+
+```swift
+Text("black").foregroundStyle(.black)
+Text("blue").foregroundStyle(.blue)
+Text("brown").foregroundStyle(.brown)
+Text("cyan").foregroundStyle(.cyan)
+Text("gray").foregroundStyle(.gray)
+Text("green").foregroundStyle(.green)
+Text("indigo").foregroundStyle(.indigo)
+Text("mint").foregroundStyle(.mint)
+Text("orange").foregroundStyle(.orange)
+Text("pink").foregroundStyle(.pink)
+Text("purple").foregroundStyle(.purple)
+Text("red").foregroundStyle(.red)
+Text("teal").foregroundStyle(.teal)
+Text("white").foregroundStyle(.white)
+Text("clear").foregroundStyle(.clear)
+```
+
+Or a gradient:
+
+<img width="279" alt="foreground gradients" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/1e52ddf4-d44f-441f-985c-6f5f090c27ce">
+
+```swift
+Text("linearGradient")
+    .foregroundStyle(.linearGradient(
+        colors: [.red, .blue, .green, .yellow],
+        startPoint: .leading,
+        endPoint: .trailing
+    ))
+Text("AngularGradient")
+    .foregroundStyle(AngularGradient(
+        colors: [.red, .blue, .green, .yellow],
+        center: .center
+    ))
+Text("conicGradient")
+    .foregroundStyle(.conicGradient(
+        colors: [.red, .blue, .green, .yellow],
+        center: .center
+    ))
+Text("ellipticalGradient")
+    .foregroundStyle(.ellipticalGradient(
+        colors: [.red, .blue, .green, .yellow]
+    ))
+Text("RadialGradient")
+    .foregroundStyle(RadialGradient(
+        colors: [.red, .blue, .green, .yellow],
+        center: .center,
+        startRadius: 30,
+        endRadius: 100
+    ))
+```
+
+Or a material:
+
+<img width="289" alt="Screenshot 2023-12-28 at 18 34 09" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3abea305-4b9d-4d3e-9496-424d401dc2a2">
+
+```swift
+VStack(alignment: .leading) {
+    Text("ultraThinMaterial").foregroundStyle(.ultraThinMaterial)
+    Text("thinMaterial").foregroundStyle(.thinMaterial)
+    Text("regularMaterial").foregroundStyle(.regularMaterial)
+    Text("thickMaterial").foregroundStyle(.thickMaterial)
+    Text("ultraThickMaterial").foregroundStyle(.ultraThickMaterial)
+}.background(.blue)
+```
+
+You can also apply other effects like filling the text with an image. This section does not cover all of the possibilities for [ShapeStyle](https://developer.apple.com/documentation/swiftui/shapestyle).
+
+### Background
+
+The `background` modifier also takes a `ShapeStyle`:
+
+<img width="331" alt="background" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9cc5ccfc-00ee-49ac-adeb-8a03eb5a8285">
+
+```swift
+Text("background color").background(.yellow)
+Text("background gradient").background(.linearGradient(
+    colors: [.red, .blue],
+    startPoint: .leading,
+    endPoint: .trailing
+))
+```
+
+There are many more options for background, but this goes beyond the scope of typography.
+
 ### Predefined text styles
 
 SwiftUI predefines a list of text styles for various purposes within an app:
