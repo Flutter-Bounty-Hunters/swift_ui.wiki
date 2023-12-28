@@ -714,10 +714,45 @@ Text("هذا سطر طويل من النص")
     .multilineTextAlignment(.trailing)
 ```
 
-Currently justified text is not supported in SwiftUI. We could preemptively support it in Flutter.
+Currently justified text is not supported in SwiftUI. We could proactively support it in Flutter.
 
-- line limit
-- line spacing
+### Line limit
+
+You can limit the number of lines that are shown in multiline text by using lineLimit. A default of `nil` will show all of the lines.
+
+<img width="210" alt="line limit" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/8d309e5a-6494-4f58-aa9b-14ef09b3a794">
+
+```swift
+Text("To be, or not to be, that is the question.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+Text("To be, or not to be, that is the question.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(2)
+Text("To be, or not to be, that is the question.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(nil)
+```
+
+### Line spacing
+
+You can use `lineSpacing` to increase the amount of space between lines. In the first example below, there is no additional spacing. The second example adds 10 points of additional spacing.
+
+<img width="261" alt="lineSpacing" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/7fda035c-8311-41b5-935c-6d2f69568ee4">
+
+```swift
+Text("To be, or not to be, that is the question.")
+    .frame(width: 150)
+    .border(.black)
+    .lineSpacing(0.0)
+Text("To be, or not to be, that is the question.")
+    .frame(width: 150)
+    .border(.black)
+    .lineSpacing(10.0)
+```
 
 ## Localization
 TODO (Matteo):
