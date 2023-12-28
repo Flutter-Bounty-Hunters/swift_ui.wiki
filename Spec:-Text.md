@@ -670,16 +670,54 @@ So, use kerning when you care about maintaining ligatures at the character level
 
 Note that SwiftUI uses preset tracking values for every font point size of the default fonts for [iOS, iPadOS, and visionOS](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-visionOS-tracking-values), [macOS](https://developer.apple.com/design/human-interface-guidelines/typography#macOS-tracking-values), and [tvOS](https://developer.apple.com/design/human-interface-guidelines/typography#tvOS-tracking-values). Flutter needs to match these.
 
-### Layout [TODO]
+### Multiline text alignment
 
-- flips for right-to-left layout direction
-- text alignment
+Multiline text can have the following alignments in SwiftUI:
 
-### Multiline text [TODO]
+- `leading`: The text is left justified.
+- `center`: The text is centered on every line.
+- `trailing`: The text is right justified.
+
+<img width="214" alt="Multiline text alignment" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/8deba9cc-31b6-40f2-a954-f2924cae1792">
+
+```swift
+Text("To be, or not to be, that is the question:")
+    .frame(width: 120)
+    .border(.black)
+    .multilineTextAlignment(.leading)
+Text("To be, or not to be, that is the question:")
+    .frame(width: 120)
+    .border(.black)
+    .multilineTextAlignment(.center)
+Text("To be, or not to be, that is the question:")
+    .frame(width: 120)
+    .border(.black)
+    .multilineTextAlignment(.trailing)
+```
+
+One would expect that in RTL contexts, leading and trailing would have the opposite justifications, but that is apparently not the case:
+
+<img width="213" alt="RTL multiline text alignment" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/ea6d4a51-4113-4193-8df3-a1afc1cf1d8a">
+
+```swift
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .multilineTextAlignment(.leading)
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .multilineTextAlignment(.center)
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .multilineTextAlignment(.trailing)
+```
+
+Currently justified text is not supported in SwiftUI. We could preemptively support it in Flutter.
 
 - line limit
 - line spacing
-- multiline text alignment
 
 ## Localization
 TODO (Matteo):
