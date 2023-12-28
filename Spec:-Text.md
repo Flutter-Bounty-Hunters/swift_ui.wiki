@@ -216,14 +216,19 @@ Text("expanded").fontWidth(.expanded)
 
 ### Text scale
 
-Text.scale does not allow you to set an arbitrary scale but rather two logical scales like so:
+Text.scale does not allow you to set an arbitrary scale but rather two logical scales:
+
+- `default`
+- `secondary`
+
+<img width="164" alt="Text.scale" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/30d663e4-6950-4c51-a575-57da0310cd8e">
+
+They can be applied like so:
 
 ```swift
 Text("default").textScale(.default)
 Text("secondary").textScale(.secondary)
 ```
-
-<img width="164" alt="Text.scale" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/30d663e4-6950-4c51-a575-57da0310cd8e">
 
 ### Text style
 
@@ -405,7 +410,7 @@ Only the Dynamic Type setting was adjusted.
 
 <img width="500" alt="Device Settings: Dynamic Type" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/200b5d00-5c7b-463d-85a3-6f91bc46ca28">
 
-Dynamic Type is applied to the system font only if you specify one of the predefined text styles. With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter. When applied, the scaling is done in relation to the `body` size, but you can select another style to scale with by using the `relativeTo` parameter. 
+Dynamic Type is applied to the system font only if you specify one of the predefined text styles. 
 
 ```swift
 // Dynamic Type not applied
@@ -416,13 +421,25 @@ Text("body").font(.body)
 
 // Dynamic Type not applied
 Text("body").font(.system(size: 10))
+```
 
+<img width="206" alt="Dynamic Type with system font" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/56ab34c2-0f69-4508-8636-8ed2ef2067d7">
+
+With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter.
+
+```swift
 // Dynamic Type applied
 Text("body").font(.custom("arial", size: 30))
 
 // Dynamic Type overridden
 Text("body").font(.custom("arial", fixedSize: 30))
+```
 
+<img width="206" alt="Dynamic Type with custom font" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/07b3e391-ff97-4ad3-a00b-0e0aa18241a0">
+
+When applied, the scaling is done in relation to the `body` size by default, but you can select another style to scale with by using the `relativeTo` parameter. 
+
+```swift
 // Dynamic Type applied (relative to body)
 Text("body").font(.custom("arial", size: 30, relativeTo: .body))
 
@@ -430,7 +447,7 @@ Text("body").font(.custom("arial", size: 30, relativeTo: .body))
 Text("body").font(.custom("arial", size: 30, relativeTo: .largeTitle))
 ```
 
-<img width="206" alt="Dynamic Type application" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/aca51d53-c880-4a76-a30d-0d9bd8ce6a09">
+<img width="206" alt="Dynamic Type relative to style" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/717dfa92-7398-4c53-a16a-5373edd96729">
 
 You can also adjust other values such as padding in response to the user's current Dynamic Type setting. To achieve this, use the `@ScaledMetric` property wrapper:
 
