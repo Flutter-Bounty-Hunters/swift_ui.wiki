@@ -214,10 +214,16 @@ Text("expanded").fontWidth(.expanded)
 
 <img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
-### Text scale [TODO]
+### Text scale
 
-- text scale
-- ScaledMetric
+Text.scale does not allow you to set an arbitrary scale but rather two logical scales like so:
+
+```swift
+Text("default").textScale(.default)
+Text("secondary").textScale(.secondary)
+```
+
+<img width="164" alt="Text.scale" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/30d663e4-6950-4c51-a575-57da0310cd8e">
 
 ### Text style
 
@@ -340,7 +346,7 @@ You can gain access to five additional sizes by going to Settings > Accessibilit
 - AX4
 - AX5
 
-This user setting affects all of the predefined text styles, but as an example, here is the font point size for the `body` style on iOS and ipadOS:
+Dynamic Type affects all of the predefined text styles, but as an example, here is the font point size for the `body` style on iOS and ipadOS:
 
 - xSmall: 14
 - Small: 15
@@ -388,26 +394,66 @@ Text("caption2").font(.caption2)
 
 Only the Dynamic Type setting was adjusted.
 
+**Note**: Rather than running the simulator and changing the settings to see the effect of each of these, you can view them easily in the Xcode Preview window by clicking the Device Settings button:
+
+![Device Settings: Dynamic Type](https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/200b5d00-5c7b-463d-85a3-6f91bc46ca28)
+
 Dynamic Type is applied to the system font if only if you specify one of the predefined text styles. With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter. When applied, the scaling is done in relation to the `body` size, but you can select another style to scale with by using the `relativeTo` parameter. 
 
 ```swift
 // Dynamic Type not applied
 Text("body")
+
 // Dynamic Type applied
 Text("body").font(.body)
+
 // Dynamic Type not applied
 Text("body").font(.system(size: 10))
+
 // Dynamic Type applied
 Text("body").font(.custom("arial", size: 30))
+
 // Dynamic Type overridden
 Text("body").font(.custom("arial", fixedSize: 30))
+
 // Dynamic Type applied (relative to body)
 Text("body").font(.custom("arial", size: 30, relativeTo: .body))
+
 // Dynamic Type applied (relative to largeTitle)
 Text("body").font(.custom("arial", size: 30, relativeTo: .largeTitle))
 ```
 
 <img width="206" alt="Dynamic Type application" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/aca51d53-c880-4a76-a30d-0d9bd8ce6a09">
+
+You can also adjust other values such as padding in response to the user's current Dynamic Type setting. To achieve this, use the `@ScaledMetric` property wrapper:
+
+```swift
+struct MyView: View {
+    @ScaledMetric var scale = 100.0
+
+    var body: some View {
+        Text("ScaledMetric: \(scale)")
+            .padding(.leading, scale / 10)
+```
+
+Here are the values of how `100.0` is scaled for each of the Dynamic Type settings:
+
+- xSmall: 86.33
+- Small: 91.0
+- Medium: 95.33
+- Large: 100.0
+- xLarge: 109.0
+- xxLarge: 118.33
+- xxxLarge: 131.67
+- AX1: 154.67
+- AX2: 181.67
+- AX3: 218.33
+- AX4: 254.67
+- AX5: 281.67
+
+The scale depends on the initial value and is not precisely the same scale for other initial values. For example, if the initial value is 1.0, the scale will never go below 1.0, even for xSmall. 
+
+**TODO**: If the `ScaledMetric` value is not available from the system, we will need to do more work to discover the scaling algorithm.
 
 ### Layout [TODO]
 
