@@ -611,7 +611,64 @@ HStack() {
 
 <img width="323" alt="baselineOffset" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/4626074d-0f07-4f00-92f2-cf46e2db6f1f">
 
-### Kerning and tracking [TODO]
+### Kerning and tracking
+
+Kerning refers to the spacing between glyphs. Some letters look better when closer together and some look better when further apart. Because of this, spacing is built into the font itself. You can see this in the example below. The "V" and "A" partially overlap when placed next to each other. 
+
+<img width="102" alt="VA kerning" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/864dcb80-2125-48d1-9930-4bf3123d0e42">
+
+Even though the font normally handles kerning, you can also adjust the character offsets in SwiftUI by setting the `kerning` modifier like so:
+
+```swift
+Text("kerning").kerning(-3)
+Text("kerning").kerning(-2)
+Text("kerning").kerning(-1)
+Text("kerning").kerning(0)
+Text("kerning").kerning(1)
+Text("kerning").kerning(2)
+Text("kerning").kerning(3)
+```
+
+Here is the result:
+
+<img width="174" alt="kerning" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/700fd8b7-6369-4143-89fe-6724ff0f691e">
+
+You can accomplish something similar with the `tracking` modifier. Tracking adds or removes white space after every character. Take the example from above but replace `kerning` with `tracking`:
+
+```swift
+Text("tracking").tracking(-3)
+Text("tracking").tracking(-2)
+Text("tracking").tracking(-1)
+Text("tracking").tracking(0)
+Text("tracking").tracking(1)
+Text("tracking").tracking(2)
+Text("tracking").tracking(3)
+```
+
+<img width="188" alt="tracking" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/a36f4099-a14c-4ae3-9d92-8ce9ebdd72be">
+
+With the text and font used in the examples above, there is no difference between kerning and tracking. Where kerning makes a difference is when the font contains ligatures. Ligatures are special glyphs used to display a combination of characters. For example, some fonts have a ligature for "fl" and "fi". Apparently the San Francisco fonts do not, but it is visible in the system Zapfino font.
+
+```swift
+Text("flight")
+    .font(.custom("Zapfino", size: 20))
+
+Text("flight")
+    .font(.custom("Zapfino", size: 20))
+    .kerning(20)
+
+Text("flight")
+    .font(.custom("Zapfino", size: 20))
+    .tracking(20)
+```
+
+The first example is the word "flight" without kerning or tracking. The second example uses kerning to separate the characters while still maintaining the "fl" ligature. The third example uses tracking to add space after every character and ignores the ligature.
+
+<img width="257" alt="ligature maintained by kerening" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3229be4b-5e13-4252-81df-0f5e7b314b10">
+
+So, use kerning when you care about maintaining ligatures at the character level. Otherwise, use tracking.
+
+Note that SwiftUI uses preset tracking values for every font point size of the default fonts for [iOS, iPadOS, and visionOS](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-visionOS-tracking-values), [macOS](https://developer.apple.com/design/human-interface-guidelines/typography#macOS-tracking-values), and [tvOS](https://developer.apple.com/design/human-interface-guidelines/typography#tvOS-tracking-values). Flutter needs to match these.
 
 ### Layout [TODO]
 
