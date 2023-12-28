@@ -535,6 +535,26 @@ Text("هذا سطر طويل من النص")
 
 **Note**: That was a Google translate of "This is a long line of text." into Arabic, so it might not be grammatically correct.
 
+### Allow tightening
+
+You can squeeze in a little more text if you set the `allowsTightening` flag to `true`. This will reduce the space around characters in a string by just a little. See also the sections on kerning and tracking. In the following image, the first line allows tightening while the second doesn't:
+
+<img width="214" alt="tightening" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/6f06381b-a7b8-49ee-8850-5ecd1993e44a">
+
+```swift
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .allowsTightening(/*@START_MENU_TOKEN@*/true/*@END_MENU_TOKEN@*/)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .allowsTightening(false)
+```
+
 ### Layout [TODO]
 
 - allows tightening
