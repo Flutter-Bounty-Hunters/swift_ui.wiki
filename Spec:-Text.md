@@ -135,6 +135,8 @@ Fonts have the following weights defined in order of increasing thickness:
 - `heavy`
 - `black`
 
+<img width="169" alt="font weights" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9c9c6200-f673-4f80-810e-927cacf17ca6">
+
 They are implemented in SwiftUI using `fontWeight` like so:
 
 ```swift
@@ -163,8 +165,6 @@ Text("heavy").font(.system(size: 30, weight: .heavy))
 Text("black").font(.system(size: 30, weight: .black))
 ```
 
-<img width="169" alt="font weights" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/9c9c6200-f673-4f80-810e-927cacf17ca6">
-
 ### Font design
 
 There are four choices for font design:
@@ -173,6 +173,8 @@ There are four choices for font design:
 - `rounded`: SF Pro Rounded font.
 - `serif`: New York font.
 - `monospaced`: SF mono font.
+
+<img width="232" alt="font designs" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/88194dd6-60e8-485c-b6e6-577eaa16d0c1">
 
 They are implemented in SwiftUI using `fontDesign`:
 
@@ -192,8 +194,6 @@ Text("serif").font(.system(size: 30, design: .serif))
 Text("monospaced").font(.system(size: 30, design: .monospaced))
 ```
 
-<img width="232" alt="font designs" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/88194dd6-60e8-485c-b6e6-577eaa16d0c1">
-
 ### Font width
 
 Fonts have the following widths defined in order of increasing thickness. The height for all of these is the same.
@@ -203,6 +203,8 @@ Fonts have the following widths defined in order of increasing thickness. The he
 - `standard`
 - `expanded`
 
+<img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
+
 They are implemented in SwiftUI like so:
 
 ```swift
@@ -211,8 +213,6 @@ Text("condensed").fontWidth(.condensed)
 Text("standard").fontWidth(.standard)
 Text("expanded").fontWidth(.expanded)
 ```
-
-<img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
 ### Text scale
 
@@ -234,10 +234,10 @@ The following styles are available to text:
 - `monospaced`: All characters have the same width.
 - `monospacedDigit`: Digits have the same width while other characters use the default font.
 - `textcase`: Text is rendered as all uppercase or lowercase regardless of the case of the underlying string.
-- `underlined`: Users can select the `color` and `pattern` of the underline decoration.
-- `strikethrough`: Users can select the `color` and `pattern` of the strikethrough decoration.
 
-The first few in that list are implemented in SwiftUI like so:
+<img width="380" alt="text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/dcee8f3d-8893-4ec8-a8c7-cfee09f10ef5">
+
+These are implemented in SwiftUI like so:
 
 ```swift
 Text("bold").bold()
@@ -248,7 +248,12 @@ Text("textCase uppercase").textCase(.uppercase)
 Text("textCase lowercase").textCase(.lowercase)
 ```
 
-<img width="380" alt="text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/dcee8f3d-8893-4ec8-a8c7-cfee09f10ef5">
+### Text decoration
+
+There are two different decorations that you can add to text:
+
+- `underlined`: Users can select the `color` and `pattern` of the underline decoration.
+- `strikethrough`: Users can select the `color` and `pattern` of the strikethrough decoration.
 
 Underline is implemented like this:
 
@@ -278,6 +283,8 @@ Text("dashDotDot").strikethrough(pattern: .dashDotDot)
 
 <img width="250" alt="strikethrough decoration" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/291c11fa-b0c9-4a33-9324-5a2e061798cc">
 
+**Note**: Shadow is not currently implemented in SwiftUI, but will likely be implemented in the future. We could preemptively implement it in Flutter.
+
 ### Predefined text styles
 
 SwiftUI predefines a list of text styles for various purposes within an app:
@@ -294,6 +301,8 @@ SwiftUI predefines a list of text styles for various purposes within an app:
 - `caption1`
 - `caption2`
 
+<img width="193" alt="predefined text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/59aab5e0-5aa3-4ef2-a713-bc294f0fc6be">
+
 They can be applied to a Text view like so:
 
 ```swift
@@ -309,8 +318,6 @@ Text("footnote").font(.footnote)
 Text("caption").font(.caption)
 Text("caption2").font(.caption2)
 ```
-
-<img width="193" alt="predefined text styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/59aab5e0-5aa3-4ef2-a713-bc294f0fc6be">
 
 Each of those styles are built from specific values for the following three components:
 
@@ -361,7 +368,7 @@ Dynamic Type affects all of the predefined text styles, but as an example, here 
 - AX4: 47
 - AX5: 53
 
-Here are images of the 12 styles:
+Here are images of how the twelve Dynamic Type settings affect each of the predefined text styles:
 
 <img width="176" alt="xSmall" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/082c1ca4-a92f-440b-aeea-3efee7e58857">
 <img width="179" alt="Small" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/cfdc54cb-469f-4e7d-9967-d3929b2d97dc">
@@ -396,9 +403,9 @@ Only the Dynamic Type setting was adjusted.
 
 **Note**: Rather than running the simulator and changing the settings to see the effect of each of these, you can view them easily in the Xcode Preview window by clicking the Device Settings button:
 
-![Device Settings: Dynamic Type](https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/200b5d00-5c7b-463d-85a3-6f91bc46ca28)
+<img width="500" alt="Device Settings: Dynamic Type" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/200b5d00-5c7b-463d-85a3-6f91bc46ca28">
 
-Dynamic Type is applied to the system font if only if you specify one of the predefined text styles. With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter. When applied, the scaling is done in relation to the `body` size, but you can select another style to scale with by using the `relativeTo` parameter. 
+Dynamic Type is applied to the system font only if you specify one of the predefined text styles. With a custom font, Dynamic Type is applied if you use the `size` parameter but not applied if you use the `fixedSize` parameter. When applied, the scaling is done in relation to the `body` size, but you can select another style to scale with by using the `relativeTo` parameter. 
 
 ```swift
 // Dynamic Type not applied
