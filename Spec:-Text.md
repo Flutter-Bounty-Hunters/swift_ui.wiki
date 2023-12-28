@@ -479,9 +479,64 @@ The scale depends on the initial value and is not precisely the same scale for o
 
 **TODO**: If the `ScaledMetric` value is not available from the system, we will need to do more work to discover the scaling algorithm.
 
+### Truncation mode
+
+Truncation mode affects where ellipses are added to a string to indicate truncated text when the entire string doesn't fit in the allotted space. There are three options for `truncationMode`:
+
+- `tail`: Cut off the end of the string and add the ellipses there.
+- `middle`: Cut off the middle of the string and add the ellipses there.
+- `head`: Cut off the beginning of the string and add the ellipses there.
+
+<img width="214" alt="truncation mode LTR" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3dc16c44-99a0-40ab-98d7-be18b1d8a5d4">
+
+```swift
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.tail)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.middle)
+
+Text("Brevity is the soul of wit.")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.head)
+```
+
+Be aware that `head` is on the right and `tail` on the left for right-to-left (RTL) languages like Arabic or Hebrew.
+
+<img width="213" alt="truncation mode RTL" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/b8339b42-660a-4f86-9a3f-dcff3656c2cb">
+
+```swift
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.tail)
+
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.middle)
+
+Text("هذا سطر طويل من النص")
+    .frame(width: 150)
+    .border(.black)
+    .lineLimit(1)
+    .truncationMode(.head)
+```
+
+**Note**: That was a Google translate of "This is a long line of text." into Arabic, so it might not be grammatically correct.
+
 ### Layout [TODO]
 
-- truncation mode
 - allows tightening
 - minimum scale factor
 - baseline offset
