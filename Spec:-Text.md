@@ -856,9 +856,9 @@ var markdown: AttributedString {
 
 Multiline text can have the following alignments in SwiftUI:
 
-- `leading`: The text is left justified.
+- `leading`: The text is left aligned.
 - `center`: The text is centered on every line.
-- `trailing`: The text is right justified.
+- `trailing`: The text is right aligned.
 
 <img width="214" alt="Multiline text alignment" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/8deba9cc-31b6-40f2-a954-f2924cae1792">
 
@@ -867,17 +867,19 @@ Text("To be, or not to be, that is the question:")
     .frame(width: 120)
     .border(.black)
     .multilineTextAlignment(.leading)
+
 Text("To be, or not to be, that is the question:")
     .frame(width: 120)
     .border(.black)
     .multilineTextAlignment(.center)
+
 Text("To be, or not to be, that is the question:")
     .frame(width: 120)
     .border(.black)
     .multilineTextAlignment(.trailing)
 ```
 
-One would expect that in RTL contexts, leading and trailing would have the opposite justifications, but that is apparently not the case:
+One would expect that in RTL contexts, `leading` and `trailing` would have the opposite alignments, but that is apparently not the case:
 
 <img width="213" alt="RTL multiline text alignment" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/ea6d4a51-4113-4193-8df3-a1afc1cf1d8a">
 
@@ -886,10 +888,12 @@ Text("هذا سطر طويل من النص")
     .frame(width: 150)
     .border(.black)
     .multilineTextAlignment(.leading)
+
 Text("هذا سطر طويل من النص")
     .frame(width: 150)
     .border(.black)
     .multilineTextAlignment(.center)
+
 Text("هذا سطر طويل من النص")
     .frame(width: 150)
     .border(.black)
@@ -900,7 +904,9 @@ Currently justified text is not supported in SwiftUI. We could proactively suppo
 
 ### Line limit
 
-You can limit the number of lines that are shown in multiline text by using lineLimit. A default of `nil` will show all of the lines.
+You can limit the number of lines that are shown in multiline text by using `lineLimit`. A default of `nil` will show all of the lines.
+
+The following image shows one, two, and all lines:
 
 <img width="210" alt="line limit" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/8d309e5a-6494-4f58-aa9b-14ef09b3a794">
 
@@ -909,10 +915,12 @@ Text("To be, or not to be, that is the question.")
     .frame(width: 150)
     .border(.black)
     .lineLimit(1)
+
 Text("To be, or not to be, that is the question.")
     .frame(width: 150)
     .border(.black)
     .lineLimit(2)
+
 Text("To be, or not to be, that is the question.")
     .frame(width: 150)
     .border(.black)
@@ -921,7 +929,9 @@ Text("To be, or not to be, that is the question.")
 
 ### Line spacing
 
-You can use `lineSpacing` to increase the amount of space between lines. In the first example below, there is no additional spacing. The second example adds 10 points of additional spacing.
+You can use `lineSpacing` to increase the amount of space between lines. 
+
+In the first example below, there is no additional spacing. The second example adds 10 points of additional spacing.
 
 <img width="261" alt="lineSpacing" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/7fda035c-8311-41b5-935c-6d2f69568ee4">
 
@@ -930,6 +940,7 @@ Text("To be, or not to be, that is the question.")
     .frame(width: 150)
     .border(.black)
     .lineSpacing(0.0)
+
 Text("To be, or not to be, that is the question.")
     .frame(width: 150)
     .border(.black)
