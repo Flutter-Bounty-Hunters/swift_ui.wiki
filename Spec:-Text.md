@@ -276,7 +276,7 @@ Text("dashDotDot").strikethrough(pattern: .dashDotDot)
 
 <img width="250" alt="strikethrough decoration" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/291c11fa-b0c9-4a33-9324-5a2e061798cc">
 
-**Note**: Shadow is not currently implemented in SwiftUI, but will likely be implemented in the future. We could preemptively implement it in Flutter.
+**Note**: Shadow is not currently implemented in SwiftUI, but will likely be implemented in the future. We could proactively implement it in Flutter.
 
 ### Foreground style
 
@@ -367,7 +367,7 @@ Text("background gradient").background(.linearGradient(
 ))
 ```
 
-There are many more options for background, but this goes beyond the scope of typography.
+There are many more options for background, but they go beyond the scope of typography.
 
 ### Predefined text styles
 
@@ -407,7 +407,7 @@ Each of those styles are built from specific values for the following three comp
 
 - Weight
 - Size (points)
-- Leading (points)
+- Leading (points) (pronounced /'lɛdɪŋ/ and meaning line spacing, like the lead metal that used to be used in typesetting)
 
 The values for weight, size, and leading vary depending on the following contexts:
 
@@ -419,7 +419,7 @@ The specific numerical values are provided in the [SwiftUI typography specs](htt
 
 ### Dynamic Type
 
-Dynamic Type refers to text that is scaled within the based on user choice in the device's (not the app's) system settings. Dynamic type is not available on macOS, but on iOS it is available by going to Settings > Display & Brightness > Text Size. This gives you access to seven sizes, which in the [documentation](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-Dynamic-Type-sizes) are known as:
+Dynamic Type refers to text that is scaled according to the device's system settings. Users should be able to choose a desired font size and have that size reflected in every app on their device. Dynamic type is not available on macOS, but in iOS it is available by going to Settings > Display & Brightness > Text Size. This gives you access to seven sizes, which in the [documentation](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-Dynamic-Type-sizes) are known as:
 
 - xSmall
 - Small
