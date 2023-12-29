@@ -485,7 +485,7 @@ Text("caption2").font(.caption2)
 
 Only the Dynamic Type setting was adjusted.
 
-**Note**: Rather than running the simulator and changing the settings to see the effect of each of these, you can view them easily in the Xcode Preview window by clicking the Device Settings button:
+**Note**: Rather than running the simulator and changing the system settings to see the effect of each of these, you can view them easily in the Xcode Preview window by clicking the Device Settings button:
 
 <img width="500" alt="Device Settings: Dynamic Type" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/200b5d00-5c7b-463d-85a3-6f91bc46ca28">
 
@@ -528,7 +528,7 @@ Text("body").font(.custom("arial", size: 30, relativeTo: .largeTitle))
 
 <img width="206" alt="Dynamic Type relative to style" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/717dfa92-7398-4c53-a16a-5373edd96729">
 
-You can also adjust other values such as padding in response to the user's current Dynamic Type setting. To achieve this, use the `@ScaledMetric` property wrapper:
+You can also adjust other values (such as padding) in response to the user's current Dynamic Type setting. To achieve this, use the `@ScaledMetric` property wrapper:
 
 ```swift
 struct MyView: View {
@@ -538,6 +538,8 @@ struct MyView: View {
         Text("ScaledMetric: \(scale)")
             .padding(.leading, scale / 10)
 ```
+
+**Note**: `leading` here is pronounced /'lidɪŋ/, not /'lɛdɪŋ/. It refers to the padding at beginning (left side) of the view and is in contrast to `trailing` (ending or right side).
 
 Here are the values of how `100.0` is scaled for each of the Dynamic Type settings:
 
@@ -556,14 +558,14 @@ Here are the values of how `100.0` is scaled for each of the Dynamic Type settin
 
 The scale depends on the initial value and is not precisely the same scale for other initial values. For example, if the initial value is 1.0, the scale will never go below 1.0, even for xSmall. 
 
-**TODO**: If the `ScaledMetric` value is not available from the system, we will need to do more work to discover the scaling algorithm.
+**TODO**: If the `ScaledMetric` value is not available from the system, more work needs to be done to discover the scaling algorithm.
 
 ### Truncation mode
 
 Truncation mode affects where ellipses are added to a string to indicate truncated text when the entire string doesn't fit in the allotted space. There are three options for `truncationMode`:
 
 - `tail`: Cut off the end of the string and add the ellipses there.
-- `middle`: Cut off the middle of the string and add the ellipses there.
+- `middle`: Cut out the middle of the string and add the ellipses there.
 - `head`: Cut off the beginning of the string and add the ellipses there.
 
 <img width="214" alt="truncation mode LTR" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3dc16c44-99a0-40ab-98d7-be18b1d8a5d4">
@@ -616,7 +618,7 @@ Text("هذا سطر طويل من النص")
 
 ### Allow tightening
 
-You can squeeze in a little more text if you set the `allowsTightening` flag to `true`. This will reduce the space around characters in a string by just a little. See also the sections on kerning and tracking. In the following image, the first line allows tightening while the second doesn't:
+You can squeeze in a little more text if you set the `allowsTightening` flag to `true`. This will reduce the space around characters in a string by just a little. See also the sections below on kerning and tracking. In the following image, the first line allows tightening while the second doesn't:
 
 <img width="214" alt="tightening" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/6f06381b-a7b8-49ee-8850-5ecd1993e44a">
 
@@ -625,7 +627,7 @@ Text("Brevity is the soul of wit.")
     .frame(width: 150)
     .border(.black)
     .lineLimit(1)
-    .allowsTightening(/*@START_MENU_TOKEN@*/true/*@END_MENU_TOKEN@*/)
+    .allowsTightening(true)
 
 Text("Brevity is the soul of wit.")
     .frame(width: 150)
@@ -636,7 +638,7 @@ Text("Brevity is the soul of wit.")
 
 ### Text scale
 
-Text.scale does not allow you to set an arbitrary scale but rather two logical scales:
+`Text.scale` does not allow you to set an arbitrary scale but rather two logical scales:
 
 - `default`
 - `secondary`
@@ -650,7 +652,7 @@ Text("default").textScale(.default)
 Text("secondary").textScale(.secondary)
 ```
 
-### Scaling text down to fit
+### Minimum scale factor
 
 Another option to make text fit in a small space is to scale it down. For this you can set the `minimumScaleFactor` to a value between 0.0 and 1.0. The default is 1.0. SwiftUI then attempts to make the entire string fit by scaling down the size. But only up to a point. If the string still doesn't fit, it will be truncated.
 
@@ -708,7 +710,7 @@ HStack() {
 
 ### Kerning and tracking
 
-Kerning refers to the spacing between glyphs. Some letters look better when closer together and some look better when further apart. Because of this, spacing is built into the font itself. You can see this in the example below. The "V" and "A" partially overlap when placed next to each other. 
+Kerning refers to the spacing between glyphs. (A glyph is a particular rendering of a character or combination of characters in a font.) Some glyphs look better when closer together and some look better when further apart. Because of this, glyph spacing is built into the font itself. You can see this in the example below. The "V" and "A" partially overlap vertically when placed next to each other. 
 
 <img width="102" alt="VA kerning" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/864dcb80-2125-48d1-9930-4bf3123d0e42">
 
@@ -744,6 +746,8 @@ Text("tracking").tracking(3)
 
 With the text and font used in the examples above, there is no difference between kerning and tracking. Where kerning makes a difference is when the font contains ligatures. Ligatures are special glyphs used to display a combination of characters. For example, some fonts have a ligature for "fl" and "fi". Apparently the San Francisco fonts do not, but it is visible in the system Zapfino font.
 
+The following SuiftUI code demonstrates this:
+
 ```swift
 Text("flight")
     .font(.custom("Zapfino", size: 20))
@@ -761,7 +765,7 @@ The first example is the word "flight" without kerning or tracking. The second e
 
 <img width="257" alt="ligature maintained by kerening" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3229be4b-5e13-4252-81df-0f5e7b314b10">
 
-So, use kerning when you care about maintaining ligatures at the character level. Otherwise, use tracking.
+So, use kerning when you care about maintaining ligatures. Otherwise, use tracking.
 
 Note that SwiftUI uses preset tracking values for every font point size of the default fonts for [iOS, iPadOS, and visionOS](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-visionOS-tracking-values), [macOS](https://developer.apple.com/design/human-interface-guidelines/typography#macOS-tracking-values), and [tvOS](https://developer.apple.com/design/human-interface-guidelines/typography#tvOS-tracking-values). Flutter needs to match these.
 
@@ -771,7 +775,7 @@ Many of the styles above can be combined into a single string using character ra
 
 <img width="761" alt="attributed string" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/7d5fd4d8-ca36-4633-82d1-c9d58418c5c9">
 
-To do that you first define the string with its attributed style ranges like so:
+To accomplish that, you first define the string with its attributed style ranges like so:
 
 ```swift
 var attributedString: AttributedString {
@@ -805,13 +809,13 @@ var attributedString: AttributedString {
 }
 ```
 
-And then you give it directly to the Text view:
+Then you give the attributed string directly to the `Text` view:
 
 ```swift
 Text(attributedString)
 ```
 
-Using the same method you can also overlap different styles.
+Using the same method, you can also overlap different styles:
 
 <img width="387" alt="overlapping styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/362d1522-c16d-42de-8753-cf16abec8b60">
 
