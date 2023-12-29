@@ -761,6 +761,89 @@ So, use kerning when you care about maintaining ligatures at the character level
 
 Note that SwiftUI uses preset tracking values for every font point size of the default fonts for [iOS, iPadOS, and visionOS](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-visionOS-tracking-values), [macOS](https://developer.apple.com/design/human-interface-guidelines/typography#macOS-tracking-values), and [tvOS](https://developer.apple.com/design/human-interface-guidelines/typography#tvOS-tracking-values). Flutter needs to match these.
 
+### Attributed strings
+
+Many of the styles above can be combined into a single string using character ranges for each attribute. This is accomplished in Swift UI using [`AttributedString`](https://developer.apple.com/documentation/foundation/attributedstring). 
+
+<img width="761" alt="attributed string" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/7d5fd4d8-ca36-4633-82d1-c9d58418c5c9">
+
+To do that you first define the string with its attributed style ranges like so:
+
+```swift
+var attributedString: AttributedString {
+    var attributedString = AttributedString("backgroundColor, foregroundColor, baselineOffset, font, kern, tracking, strikethroughStyle, underlineStyle")
+    
+    var range = attributedString.range(of: "backgroundColor")!
+    attributedString[range].backgroundColor = .yellow
+    
+    range = attributedString.range(of: "foregroundColor")!
+    attributedString[range].foregroundColor = .blue
+    
+    range = attributedString.range(of: "baselineOffset")!
+    attributedString[range].baselineOffset = 10
+    
+    range = attributedString.range(of: "font")!
+    attributedString[range].font = UIFont(name: "Chalkduster", size: 18.0)
+    
+    range = attributedString.range(of: "kern")!
+    attributedString[range].kern = 10
+    
+    range = attributedString.range(of: "tracking")!
+    attributedString[range].tracking = -2
+    
+    range = attributedString.range(of: "strikethroughStyle")!
+    attributedString[range].strikethroughStyle = .single
+    
+    range = attributedString.range(of: "underlineStyle")!
+    attributedString[range].underlineStyle = .single
+
+    return attributedString
+}
+```
+
+And then you give it directly to the Text view:
+
+```swift
+Text(attributedString)
+```
+
+Using the same method you can also overlap different styles.
+
+<img width="387" alt="overlapping styles" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/362d1522-c16d-42de-8753-cf16abec8b60">
+
+```swift
+var overlappingStyles: AttributedString {
+    var attributedString = AttributedString("SwiftUI Attributed Strings")
+    
+    var range = attributedString.range(of: "ftUI Attributed Str")!
+    attributedString[range].backgroundColor = .yellow
+    
+    range = attributedString.range(of: "Strings")!
+    attributedString[range].foregroundColor = .red
+    
+    range = attributedString.range(of: "SwiftUI")!
+    attributedString[range].font = UIFont(name: "Chalkduster", size: 24)
+
+    return attributedString
+}
+```
+
+Even Markdown is supported:
+
+<img width="574" alt="markdown" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/a3c2c9df-2226-481b-84fc-c5c680ccab41">
+
+```swift
+var markdown: AttributedString {
+    do {
+        let attributedString = try AttributedString(markdown: "**Markdown!** Please visit our [website](https://example.com)")
+        return attributedString
+    } catch {
+        print("Error parsing markdown: \(error)")
+        return AttributedString("Error")
+    }
+}
+```
+
 ### Multiline text alignment
 
 Multiline text can have the following alignments in SwiftUI:
