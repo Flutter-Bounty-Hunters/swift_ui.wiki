@@ -2,9 +2,9 @@
 
 https://developer.apple.com/documentation/swiftui/text/
 
-## Typography [TODO: Jonathan]
+## Typography
 
-The goal of the Flutter `Text` widget is to be a near pixel-perfect replica of SwiftUI's `Text` view. For typography that means that the font, size, text decorations, and alignments should be visually indistinguishable from what Swift UI gives. 
+The goal of the Flutter `Text` widget is to be a near pixel-perfect replica of SwiftUI's `Text` view. For typography that means that the font, size, text decorations, and alignments should be visually indistinguishable from what SwiftUI gives. 
 
 To familiarize yourself with typography in Apple, view the following resources:
 
@@ -12,11 +12,11 @@ To familiarize yourself with typography in Apple, view the following resources:
 - [The details of UI typography](https://developer.apple.com/videos/play/wwdc2020/10175)
 - [Typography docs](https://developer.apple.com/design/human-interface-guidelines/typography)
 
-As you implement the API, take into account the following topics:
+As you implement the API, take into account the following topics.
 
 ### Default system fonts
 
-If no font is specified, the `Text` widget should use the default system font. On iOS this font is determined by the environment. Currently the default is San Francisco but this comes in different families:
+If no font is specified, the `Text` widget should use the default system font. This font is determined by the environment. Currently the default is San Francisco but this comes in different families:
 
 - SF Pro
 - SF Pro Rounded
@@ -24,13 +24,15 @@ If no font is specified, the `Text` widget should use the default system font. O
 - SF Compact Rounded
 - SF Mono
 
-The family that is used is different on different device types. For example, the Pro fonts are used on iOS, iPadOS, macOS, and tvOS. However, watchOS uses the Compact fonts by default. The Flutter Text widget must display the correct font family for every device and platform when no custom font is specified by the developer.
+The family that is used varies by device type. For example, the Pro fonts are used on iOS, iPadOS, macOS, and tvOS. However, watchOS uses the Compact fonts. The Flutter Text widget must display the correct font family for every device and platform when no custom font is specified by the developer.
+
+**Note**: The license of the SF family fonts only allows for use on Apple devices. The swift_ui port will have to use alternative fonts on Android and other platforms.
 
 ### Custom fonts
 
-Apple has many different system fonts that come built into to the OS. These vary depending on the platform and version. The complete list is available on the [System Fonts](https://developer.apple.com/fonts/system-fonts/) page.
+Apple has many different system fonts that come built in besides the SF fonts. These vary depending on the platform and version. The complete list is available on the [System Fonts](https://developer.apple.com/fonts/system-fonts/) page.
 
-To select one of these fonts, use the `Font.custom` parameter on font:
+To select one of these fonts, use the `Font.custom` parameter on `font`:
 
 ```swift
 Text("Arial").font(.custom("Arial", size: 30))
@@ -169,10 +171,10 @@ Text("black").font(.system(size: 30, weight: .black))
 
 There are four choices for font design:
 
-- `default`: SF Pro font.
-- `rounded`: SF Pro Rounded font.
-- `serif`: New York font.
-- `monospaced`: SF mono font.
+- `default`: SF Pro font on iOS.
+- `rounded`: SF Pro Rounded font on iOS.
+- `serif`: New York font on iOS.
+- `monospaced`: SF mono font on iOS.
 
 <img width="232" alt="font designs" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/88194dd6-60e8-485c-b6e6-577eaa16d0c1">
 
@@ -196,7 +198,7 @@ Text("monospaced").font(.system(size: 30, design: .monospaced))
 
 ### Font width
 
-Fonts have the following widths defined in order of increasing thickness. The height for all of these is the same.
+Fonts have the following widths defined in order of increasing thickness.
 
 - `compressed`
 - `condensed`
@@ -205,6 +207,8 @@ Fonts have the following widths defined in order of increasing thickness. The he
 
 <img width="210" alt="Font widths" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/72b0b36f-fc1f-4043-bf8d-2e844fa4241a">
 
+The height for all of these is the same.
+
 They are implemented in SwiftUI like so:
 
 ```swift
@@ -212,22 +216,6 @@ Text("compressed").fontWidth(.compressed)
 Text("condensed").fontWidth(.condensed)
 Text("standard").fontWidth(.standard)
 Text("expanded").fontWidth(.expanded)
-```
-
-### Text scale
-
-Text.scale does not allow you to set an arbitrary scale but rather two logical scales:
-
-- `default`
-- `secondary`
-
-<img width="164" alt="Text.scale" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/30d663e4-6950-4c51-a575-57da0310cd8e">
-
-They can be applied like so:
-
-```swift
-Text("default").textScale(.default)
-Text("secondary").textScale(.secondary)
 ```
 
 ### Text style
@@ -644,6 +632,22 @@ Text("Brevity is the soul of wit.")
     .border(.black)
     .lineLimit(1)
     .allowsTightening(false)
+```
+
+### Text scale
+
+Text.scale does not allow you to set an arbitrary scale but rather two logical scales:
+
+- `default`
+- `secondary`
+
+<img width="164" alt="Text.scale" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/30d663e4-6950-4c51-a575-57da0310cd8e">
+
+They can be applied like so:
+
+```swift
+Text("default").textScale(.default)
+Text("secondary").textScale(.secondary)
 ```
 
 ### Scaling text down to fit
