@@ -119,9 +119,23 @@ Text("size 92").font(.system(size: 92))
 Text("size 96").font(.system(size: 96))
 ```
 
-Flutter also has the notion of pixel density independent font sizes. However, it shouldn't be assumed that SwiftUI point sizes and Flutter fonts size values are the same. If any conversion needs to happen, this SwiftUI port should ensure that the `size` values produce the same sized font on the screen.
-
 <img width="361" alt="font sizes" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/22666154-66d2-48e1-bb88-4272cf26f40f">
+
+Here is a screenshot of a list of Flutter Text widgets and SwiftUI Text views going up to a font size of 96:
+
+![96 compared](https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/41a95415-bc11-4c0f-9c3a-07ae72f057b2)
+
+The SwiftUI size is a few pixels shorter than the Flutter version at "size 96". The red lines in the following image are set at the max/min of the "z" and the max/min of the "96" of the Flutter version. The image below is the SwiftUI side and shows the height difference in pixels.
+
+<img width="1041" alt="pixel difference" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/cc7f536c-05c5-4fc2-9c6c-cd743eb72e36">
+
+This height difference probably falls within the range of "close enough" since the pixel difference is less at smaller font sizes. We can assume that Flutter font size and SwiftUI font point size are equivalent.
+
+However, the kerning/tracking is significantly different between the two. The following image shows SwiftUI on top and Flutter on bottom:
+
+<img width="314" alt="width" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/c9ca8ab0-f253-42a9-aed7-e401e01ec510">
+
+There are also very minor differences between the fonts themselves so it's unclear whether Flutter is using the default system font or not.
 
 ### Font weight
 
@@ -169,9 +183,9 @@ Text("black").font(.system(size: 30, weight: .black))
 
 ### Font design
 
-There are four choices for font design:
+Font design is a unique category in SwiftUI. It's used as a means of choosing the default system font in the following four ways:
 
-- `default`: SF Pro font on iOS.
+- `default`: SF Pro sans-serif font on iOS.
 - `rounded`: SF Pro Rounded font on iOS.
 - `serif`: New York font on iOS.
 - `monospaced`: SF mono font on iOS.
@@ -196,6 +210,8 @@ Text("serif").font(.system(size: 30, design: .serif))
 Text("monospaced").font(.system(size: 30, design: .monospaced))
 ```
 
+The Flutter API should use the use correct system font on Apple devices and either use a similar font on non-Apple devices or warn the developer to supply an appropriate font.
+
 ### Font width
 
 Fonts have the following widths defined in order of increasing thickness.
@@ -217,6 +233,14 @@ Text("condensed").fontWidth(.condensed)
 Text("standard").fontWidth(.standard)
 Text("expanded").fontWidth(.expanded)
 ```
+
+The font widths appear to be a selector within a family of related system fonts, not just dynamically stretched. This is visible in the [SF font video](https://developer.apple.com/videos/play/wwdc2022/110381):
+
+<img width="716" alt="Screenshot 2024-01-03 at 14 29 08" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/0f0f200c-be59-40bf-90ed-b12067d20bb4">
+
+The stem thickness stays roughly the same width while the inner spacing changes. This wouldn't happen if a font was dynamically stretched during painting.
+
+If we want a near pixel perfect replica of SwiftUI, we need access to the San Francisco fonts on native Apple devices. For non-Apple devices we can approximate things like width using some sort of dynamic stretching and/or kerning/tracking.
 
 ### Text style
 
@@ -280,7 +304,21 @@ Text("dashDotDot").strikethrough(pattern: .dashDotDot)
 
 ### Foreground style
 
-You can set the text foreground style using `foregroundStyle`. This takes a `ShapeStyle`, which can be a system color:
+You can set the text foreground style using `foregroundStyle`, which takes a `ShapeStyle`. [ShapeStyle](https://developer.apple.com/documentation/swiftui/shapestyle) is a protocol used to define how some shape is painted. It is a color or a pattern. It's a style for painting any shape and that includes text and text backgrounds. Implementations of `ShapeStyle` include:
+
+- Single color
+- Gradient colors
+- Hierarchy styles (primary, secondary, etc.)
+- Selection style
+- Background style
+- Foreground style (perhaps similar to onPrimary color theme in Flutter)
+- Tint
+- Material (a translucent layer applied over something)
+- Image paint (a repeated image painted over a shape)
+
+[This article](https://swiftwithmajid.com/2021/11/17/the-many-faces-of-shapestyle-in-swiftui/) goes into more details about ShapeStyle and [this article](https://swiftwithmajid.com/2021/10/28/blur-effect-and-materials-in-swiftui/) goes into more detail about Materials.
+
+As a color, `ShapeStyle` is applied like so:
 
 <img width="152" alt="foreground colors" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/94b8d8e0-f566-49ea-a082-38d20f3ffdfe">
 
@@ -302,7 +340,7 @@ Text("white").foregroundStyle(.white)
 Text("clear").foregroundStyle(.clear)
 ```
 
-Or a gradient:
+Or a gradient, like this:
 
 <img width="279" alt="foreground gradients" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/1e52ddf4-d44f-441f-985c-6f5f090c27ce">
 
@@ -336,7 +374,7 @@ Text("RadialGradient")
     ))
 ```
 
-Or a material:
+Or as a material, like the following:
 
 <img width="289" alt="Screenshot 2023-12-28 at 18 34 09" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/3abea305-4b9d-4d3e-9496-424d401dc2a2">
 
@@ -349,8 +387,6 @@ VStack(alignment: .leading) {
     Text("ultraThickMaterial").foregroundStyle(.ultraThickMaterial)
 }.background(.blue)
 ```
-
-You can also apply other effects like filling the text with an image. This section does not cover all of the possibilities for [ShapeStyle](https://developer.apple.com/documentation/swiftui/shapestyle).
 
 ### Background
 
@@ -367,7 +403,27 @@ Text("background gradient").background(.linearGradient(
 ))
 ```
 
-There are many more options for background, but they go beyond the scope of typography.
+Background painting is a plain rectangle the size of the entire Text view, including with multi-line text. However, placing `padding` before or after the `background` affects the size of the background.
+
+<img width="251" alt="background" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/1aa98a18-0f75-4106-88ea-7f4309a5de2e">
+
+```swift
+Text("background color\nhello")
+    .padding()
+    .background(.yellow)
+
+Text("background gradient\nhello").background(.linearGradient(
+    colors: [.red, .blue],
+    startPoint: .leading,
+    endPoint: .trailing
+))
+
+Text("background color\nhello")
+    .background(.yellow)
+    .padding()
+
+Text(attributedString).background(.yellow)
+```
 
 ### Predefined text styles
 
@@ -415,7 +471,7 @@ The values for weight, size, and leading vary depending on the following context
 - Accessibility (AX) level (AX1, AX2, AX3, AX4, AX5)
 - Platform (iOS, ipadOS, macOS, tvOS, watchOS)
 
-The specific numerical values are provided in the [SwiftUI typography specs](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications). Flutter needs to match all of these.
+The specific numerical values are provided in the [SwiftUI typography specs](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications). Flutter needs to match all of these. Dynamic type and accessibility are basically the same. Together they form a 12-part scale (see the next section). The question is, do we have access to the iOS dynamic type from Flutter? We do have access to the platform. After that it should just be a matter of mapping the published [SwiftUI typography specs](https://developer.apple.com/design/human-interface-guidelines/typography#iOS-iPadOS-Dynamic-Type-sizes) to some sort of table within swift_ui.
 
 ### Dynamic Type
 
