@@ -405,7 +405,7 @@ Text("background gradient").background(.linearGradient(
 
 Background painting is a plain rectangle the size of the entire Text view, including with multi-line text. However, placing `padding` before or after the `background` affects the size of the background.
 
-<img width="251" alt="background" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/1aa98a18-0f75-4106-88ea-7f4309a5de2e">
+<img width="333" alt="background" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/10300220/a47c2cc5-675c-447c-9ea8-6f44c11a774a">
 
 ```swift
 Text("background color\nhello")
@@ -422,7 +422,8 @@ Text("background color\nhello")
     .background(.yellow)
     .padding()
 
-Text(attributedString).background(.yellow)
+Text(attributedString)
+   .background(.green)
 ```
 
 ### Predefined text styles
