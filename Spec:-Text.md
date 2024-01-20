@@ -1006,14 +1006,9 @@ Text("To be, or not to be, that is the question.")
 
 ## Localization
 
-The `Text` widget is just one of the many places where localization plays an important role. Well, one could argue that it is one of the most important, since it is *text* that is translated. Localization does not affect the UI or fidelity of the app, instead it plays a subtler role: good localization is inviting, and makes the user feel at home when using the app.
-
-The most important part in getting localization right is the developer experience: the easier it is to export, translate, import strings in the app, the handling of plurals, the correct use of pronouns and genres, the better the user experience will be. SwiftUI and Xcode offer many tools to help improve the localization experience for the developer, but there are also some legacy standards that should be avoided.
-
 SwiftUI is not the only UI framework developed by Apple to build natively on Apple platforms. UIKit and AppKit are older frameworks, but still widely used. They can even be integrated inside SwiftUI. Some localization constructs are shared between these frameworks and since SwftUI is the youngest of the family, there are some limitations or awkward edge cases when using some of them. They will be noted where relevant.
 
 [Supporting multiple languages in your app](https://developer.apple.com/documentation/xcode/supporting-multiple-languages-in-your-app) is a good overview of the tools available for localization. Look at [Xcode's localization documentation](https://developer.apple.com/documentation/xcode/localization) for more information and examples.
-
 
 ### Localizable initializers
 
@@ -1093,7 +1088,7 @@ Text(attributed)
 
 #### Remarks
 
-`String` and `AttributedString` are awkward to work with in swiftUI (localization-wise, at least), and don't seem to be completely supported. Besides, all the features offered by them can be achieved with the `Text` view and string literals directly, albeit with a different API.
+`String` and `AttributedString` are awkward to work with in swiftUI (localization-wise, at least), and don't seem to be completely supported. A more through investigation is needed to discover their limits in swiftUI, but this goes outside of the `Text` specification. Besides, all the features offered by them can be achieved with the `Text` view and string literals directly, albeit with a different API.
 
 This needs to be investigated further.
 
@@ -1102,7 +1097,7 @@ This needs to be investigated further.
 In the initializers mentioned untile now there is the *table* parameter. This refers to the name of the file that contains the localization values for the Text's string. There are various file formats available to create these tables: `Strings` and `Stringsdict` files (legacy), and `String catalog`s.
 The latter are the recommended format for new projects in Xcode 15 ([example here](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog)). They can be auto-generated for swiftUI code from Xcode using the build setting `SWIFT_EMIT_LOC_STRINGS = YES`.
 
-A String catalog is a json file with the `.xcstrings` extension, and the convention is to name them `LocalizableXXX` (eg. LocalizableFoo, LocalizableBar). The same file contains the localization for its keys in all the supported locales.
+A String catalog is a json file with the `.xcstrings` extension, and the usually only one is needed (named `Localizable`). If more are needed (for a better organization or to split a large one) the convention is to name them `LocalizableXXX` (eg. LocalizableFoo, LocalizableBar), but any name is acceptable. For example, you could have one catalog per feature: `LocalizableSettings`, `LocalizableAuthentication`, `LocalizableHome` ecc. The same file contains the localization for its keys in all the supported locales.
 Xcode renders them with an interactive UI:
 
 <img width="1496" alt="Screenshot 2024-01-12 at 23 59 57" src="https://github.com/Flutter-Bounty-Hunters/swift_ui/assets/54111322/63ac6418-c152-4c51-9ef4-f6d77a2e7957">
