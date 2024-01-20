@@ -1120,7 +1120,7 @@ Text("Add ^[\(quantity) \(size) \(food)](inflect: true) to your order")
 
 See the [WWDC video](https://developer.apple.com/videos/play/wwdc2023/10153/) for more info.
 
-**Note:** There are other mechanisms like this, that affect all localizable strings, even outside the `Text` view, that need their own specification. It's unclear how we can achieve something similar in the `swift_ui` package.
+**Note:** There are other mechanisms like this ([Term of address](https://developer.apple.com/documentation/foundation/termofaddress), [Inflection rule](https://developer.apple.com/documentation/foundation/inflectionrule), [Morphology](https://developer.apple.com/documentation/foundation/morphology), [Inflection concept](https://developer.apple.com/documentation/foundation/inflectionconcept)), that affect all localizable strings, even outside the `Text` view, that need their own specification. It's unclear how we can achieve something similar in the `swift_ui` package.
 
 ## Accessibility
 TODO (Vince):
