@@ -1201,7 +1201,7 @@ Text("125").speechSpellsOutCharacters(true)
 
 > Assistive technologies can use this to improve a users navigation through multiple headings.
 
-Users with VoiceOver can [use the rotor](https://support.apple.com/guide/iphone/control-voiceover-using-the-rotor-iph3e2e3a6d/17.0/ios/17.0) to select "Headings", then they can jump from one heading to the next, this way finding the content they are looking for more easily.
+Users can [use the rotor](https://support.apple.com/guide/iphone/control-voiceover-using-the-rotor-iph3e2e3a6d/17.0/ios/17.0) to select "Headings", then they can jump from one heading to the next, this enables users finding the content they are looking for more easily.
 
 ```swift
 Text("Heading h1").accessibilityHeading(.h1).accessibilityAddTraits([.isHeader])
