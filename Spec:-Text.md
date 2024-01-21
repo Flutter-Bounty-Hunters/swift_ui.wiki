@@ -1124,11 +1124,34 @@ See the [WWDC video](https://developer.apple.com/videos/play/wwdc2023/10153/) fo
 
 ## Accessibility
 
-Swift's `Text` contents are read out loud by default by VoiceOver.
+Swift's [`Text`](https://developer.apple.com/documentation/swiftui/text) contents are read out loud by default by VoiceOver. The `Text` offers various methods for [configuring VoiceOver](https://developer.apple.com/documentation/swiftui/text#configuring-voiceover) and [providing accessibility information](https://developer.apple.com/documentation/swiftui/text#providing-accessibility-information).
 
-The [`Text`](https://developer.apple.com/documentation/swiftui/text) offers various methods for [configuring VoiceOver](https://developer.apple.com/documentation/swiftui/text#configuring-voiceover) and [providing accessibility information](https://developer.apple.com/documentation/swiftui/text#providing-accessibility-information).
+### VoiceOver Basics
 
-If you are not familiar with VoiceOver, [learn how to use VoiceOver gestures on iPhones first](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/17.0/ios/17.0). Then, [turn on VoiceOver](https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios). It's [recommended](https://forums.developer.apple.com/forums/thread/83458) to use a real physical device for accessibility testing, but as a fallback option, the [Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector#//apple_ref/doc/uid/TP40012619-CH3-SW1) is also available.
+If you are unfamiliar with VoiceOver, here is a very brief guide on VoiceOver Basics to make sure you know how to test our example application.
+
+It's [recommended](https://forums.developer.apple.com/forums/thread/83458) to use a real physical device for accessibility testing, but as a fallback option, the [Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector#//apple_ref/doc/uid/TP40012619-CH3-SW1) is also available (this won't be discussed in this spec).
+
+#### Turn on VoiceOver
+
+To [turn on VoiceOver](https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios), go to *Settings > Accessibility > VoiceOver*, then toggle the switch for the VoiceOver. Now, your phone is in "VoiceOver mode" and the screen's content will be read out loud.
+
+VoiceOver changes the gestures you use to control your phone, the gestures you are familiar with will no longer work! When VoiceOver is on, you need to use VoiceOver gestures to operate iPhone, so to prevent any headache (e.g. not being able to turn off VoiceOver after your accessibility testing is complete), make sure you familiarize yourself with VoiceOver gestures in the next section before you toggle VoiceOver.
+
+#### VoiceOver gestures
+
+Here, I share the VoiceOver gestures that you'll probably need to use to test our example app's accessibility.
+
+* jump to next and previous items: **swipe right and left**
+* select and speak item, e.g. select any item on the screen, and it will be spoken (but not activated, "clicked") by VoiceOver: **single tap**
+* activate item, e.g. "click" on a button to jump to the next screen, or open an application: **double tap**
+* access rotor: **rotate two fingers** on your screen as if you’re turning a dial, the rotor will show up. if you are happy with the selection (e.g. headings for testing the `accessibilityHeading` below), lift up your fingers
+* jump to next or previous item depending on the rotor settings (e.g. jump to next heading): **swipe up and down**
+* scroll up or down one page: **three finger swipe up or down**
+* go to home: **drag one finger up from the bottom edge of the screen until you hear two rising tones**
+* open app switcher: **drag one finger up from the bottom edge of the screen until you hear three rising tones**
+
+Please reference the  [official guide on VoiceOver gestures](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/17.0/ios/17.0) and the [guide on how to operate your phone](https://support.apple.com/guide/iphone/operate-iphone-when-voiceover-is-on-iph3e2e2329/ios) (unlock, go to home, switch apps) in case you get stuck.
 
 ### `speechAdjustedPitch`
 
