@@ -1169,7 +1169,7 @@ Text("Raised pitch").speechAdjustedPitch(1.0)
 
 ### `speechAlwaysIncludesPunctuation`
 
-The [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:)) "sets whether VoiceOver should always speak all punctuation in the text view".
+The [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:)) *"sets whether VoiceOver should always speak all punctuation in the text view"*.
 
 When enabled, commas, apostrophes, etc. are announced by VoiceOver.
 
@@ -1183,7 +1183,7 @@ Text("Does not include punctuation: All the world's a stage, And all the men and
 
 ### `speechSpellsOutCharacters`
 
-When [speechSpellsOutCharacters](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:)) is enabled, the text is spoken by individual characters, character by character.
+When [`speechSpellsOutCharacters`](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:)) is enabled, the text is spoken as individual letters, character by character.
 
 > This is important for text that is not meant to be spoken together, like:
 > * An acronym that isn’t a word, like APPL, spoken as “A-P-P-L”.
@@ -1219,6 +1219,13 @@ Text("Text with accessibility label").accessibilityLabel("If the text has an acc
 
 Text("Not announced").accessibilityLabel("Announced")
 ```
+
+### Missing
+
+There are, unfortunately, two modifiers that I couldn't understand how they work, or better put, I couldn't create a demo that shows the modifiers in action:
+
+* [`speechAnnouncementsQueued `](https://developer.apple.com/documentation/swiftui/text/speechannouncementsqueued(_:)): this should control *"whether to queue pending announcements behind existing speech rather than interrupting speech in progress"*. In all examples I created, the queuing never worked and the text was immediately announced as the text was selected.
+* [`accessibilityTextContentType `](https://developer.apple.com/documentation/swiftui/text/accessibilitytextcontenttype(_:)): assistive technologies are supposed to *"use this property to choose an appropriate way to output the text"*. Unfortunately, regardless of the accessibility text content type, the tests were always announced the same.
 
 ## Technical Design
 TODO (Matt):
