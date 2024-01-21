@@ -1158,5 +1158,13 @@ Text("Includes punctuation: All the world's a stage, And all the men and women m
 Text("Does not include punctuation: All the world's a stage, And all the men and women merely players;").speechAlwaysIncludesPunctuation(false)
 ```
 
+### [speechSpellsOutCharacters](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:))
+
+When [speechSpellsOutCharacters](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:)) is enabled, the text is spoken by individual characters, character by character.
+
+> This is important for text that is not meant to be spoken together, like:
+> * An acronym that isn’t a word, like APPL, spoken as “A-P-P-L”.
+> * A number representing a series of digits, like 25, spoken as “two-five” rather than “twenty-five”.
+
 ## Technical Design
 TODO (Matt):
