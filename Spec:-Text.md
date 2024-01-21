@@ -1171,5 +1171,21 @@ Text("APPL").speechSpellsOutCharacters(true)
 Text("125").speechSpellsOutCharacters(true)
 ```
 
+### [`accessibilityHeading`](https://developer.apple.com/documentation/swiftui/text/accessibilityheading(_:))
+
+[`accessibilityHeading`](https://developer.apple.com/documentation/swiftui/text/accessibilityheading(_:)) adds heading level information to the text. The [levels](https://developer.apple.com/documentation/swiftui/accessibilityheadinglevel) go from `h1` to `h6`, and there is an additional [`unspecified`](https://developer.apple.com/documentation/swiftui/accessibilityheadinglevel/unspecified) level.
+
+> Assistive technologies can use this to improve a users navigation through multiple headings.
+
+Users with VoiceOver can [use the rotor](https://support.apple.com/guide/iphone/control-voiceover-using-the-rotor-iph3e2e3a6d/17.0/ios/17.0) to select "Headings", then they can jump from one heading to the next, this way finding the content they are looking for more easily.
+
+```swift
+Text("Heading h1").accessibilityHeading(.h1).accessibilityAddTraits([.isHeader])
+```
+
+For the headings to be recognized, I also had to add the [`accessibilityAddTraits`](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)) modifier.
+
+Even though I expected, I didn't find a way to jump only between headers of the same level, and VoiceOver simply jumps from one heading to the next regardless of their level.
+
 ## Technical Design
 TODO (Matt):
