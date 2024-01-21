@@ -1123,7 +1123,24 @@ See the [WWDC video](https://developer.apple.com/videos/play/wwdc2023/10153/) fo
 **Note:** There are other mechanisms like this ([Term of address](https://developer.apple.com/documentation/foundation/termofaddress), [Inflection rule](https://developer.apple.com/documentation/foundation/inflectionrule), [Morphology](https://developer.apple.com/documentation/foundation/morphology), [Inflection concept](https://developer.apple.com/documentation/foundation/inflectionconcept)), that affect all localizable strings, even outside the `Text` view, that need their own specification. It's unclear how we can achieve something similar in the `swift_ui` package.
 
 ## Accessibility
-TODO (Vince):
+
+Swift's `Text` contents are read out loud by default by VoiceOver.
+
+The [`Text`](https://developer.apple.com/documentation/swiftui/text) offers various methods for [configuring VoiceOver](https://developer.apple.com/documentation/swiftui/text#configuring-voiceover) and [providing accessibility information](https://developer.apple.com/documentation/swiftui/text#providing-accessibility-information).
+
+### [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:))
+
+The pitch of the spoken text can be raised and lowered with the [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:)) instance method. The instance method receives a `Double` value indicating how much higher or lower to change the pitch.
+
+> Values between `-1` and `0` result in a lower pitch while values between `0` and `1` result in a higher pitch. The method clamps values to the range `-1` to `1`.
+
+```swift
+Text("Lowered pitch").speechAdjustedPitch(-1.0)
+Text("Slightly lowered pitch").speechAdjustedPitch(-0.3)
+Text("Normal pitch").speechAdjustedPitch(0)
+Text("Slightly raised pitch").speechAdjustedPitch(0.3)
+Text("Raised pitch").speechAdjustedPitch(1.0)
+```
 
 ## Technical Design
 TODO (Matt):
