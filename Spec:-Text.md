@@ -1128,6 +1128,8 @@ Swift's `Text` contents are read out loud by default by VoiceOver.
 
 The [`Text`](https://developer.apple.com/documentation/swiftui/text) offers various methods for [configuring VoiceOver](https://developer.apple.com/documentation/swiftui/text#configuring-voiceover) and [providing accessibility information](https://developer.apple.com/documentation/swiftui/text#providing-accessibility-information).
 
+If you are not familiar with VoiceOver, [learn how to use VoiceOver gestures on iPhones first](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/17.0/ios/17.0). Then, [turn on VoiceOver](https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios). It's [recommended](https://forums.developer.apple.com/forums/thread/83458) to use a real physical device for accessibility testing, but as a fallback option, the [Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector#//apple_ref/doc/uid/TP40012619-CH3-SW1) is also available.
+
 ### [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:))
 
 The pitch of the spoken text can be raised and lowered with the [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:)) instance method. The instance method receives a `Double` value indicating how much higher or lower to change the pitch.
