@@ -1187,5 +1187,15 @@ For the headings to be recognized, I also had to add the [`accessibilityAddTrait
 
 Even though I expected, I didn't find a way to jump only between headers of the same level, and VoiceOver simply jumps from one heading to the next regardless of their level.
 
+### [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko)
+
+When VoiceOver is supposed to announce an alternative instead of the `Text`'s content, you can use the [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko). It accepts simply string and localized strings, too.
+
+```swift
+Text("Text with accessibility label").accessibilityLabel("If the text has an accessibility label, only the accessibility label is spoken by VoiceOver, the text itself is skipped.")
+
+Text("Not announced").accessibilityLabel("Announced")
+```
+
 ## Technical Design
 TODO (Matt):
