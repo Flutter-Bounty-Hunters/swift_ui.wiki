@@ -1130,7 +1130,7 @@ The [`Text`](https://developer.apple.com/documentation/swiftui/text) offers vari
 
 If you are not familiar with VoiceOver, [learn how to use VoiceOver gestures on iPhones first](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/17.0/ios/17.0). Then, [turn on VoiceOver](https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios). It's [recommended](https://forums.developer.apple.com/forums/thread/83458) to use a real physical device for accessibility testing, but as a fallback option, the [Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector#//apple_ref/doc/uid/TP40012619-CH3-SW1) is also available.
 
-### [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:))
+### `speechAdjustedPitch`
 
 The pitch of the spoken text can be raised and lowered with the [`speechAdjustedPitch`](https://developer.apple.com/documentation/swiftui/text/speechadjustedpitch(_:)) instance method. The instance method receives a `Double` value indicating how much higher or lower to change the pitch.
 
@@ -1144,7 +1144,7 @@ Text("Slightly raised pitch").speechAdjustedPitch(0.3)
 Text("Raised pitch").speechAdjustedPitch(1.0)
 ```
 
-### [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:))
+### `speechAlwaysIncludesPunctuation`
 
 The [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:)) "sets whether VoiceOver should always speak all punctuation in the text view".
 
@@ -1158,7 +1158,7 @@ Text("Includes punctuation: All the world's a stage, And all the men and women m
 Text("Does not include punctuation: All the world's a stage, And all the men and women merely players;").speechAlwaysIncludesPunctuation(false)
 ```
 
-### [speechSpellsOutCharacters](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:))
+### `speechSpellsOutCharacters`
 
 When [speechSpellsOutCharacters](https://developer.apple.com/documentation/swiftui/text/speechspellsoutcharacters(_:)) is enabled, the text is spoken by individual characters, character by character.
 
@@ -1171,7 +1171,7 @@ Text("APPL").speechSpellsOutCharacters(true)
 Text("125").speechSpellsOutCharacters(true)
 ```
 
-### [`accessibilityHeading`](https://developer.apple.com/documentation/swiftui/text/accessibilityheading(_:))
+### `accessibilityHeading`
 
 [`accessibilityHeading`](https://developer.apple.com/documentation/swiftui/text/accessibilityheading(_:)) adds heading level information to the text. The [levels](https://developer.apple.com/documentation/swiftui/accessibilityheadinglevel) go from `h1` to `h6`, and there is an additional [`unspecified`](https://developer.apple.com/documentation/swiftui/accessibilityheadinglevel/unspecified) level.
 
@@ -1187,7 +1187,7 @@ For the headings to be recognized, I also had to add the [`accessibilityAddTrait
 
 Even though I expected, I didn't find a way to jump only between headers of the same level, and VoiceOver simply jumps from one heading to the next regardless of their level.
 
-### [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko)
+### `accessibilityLabel`
 
 When VoiceOver is supposed to announce an alternative instead of the `Text`'s content, you can use the [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko). It accepts simply string and localized strings, too.
 
