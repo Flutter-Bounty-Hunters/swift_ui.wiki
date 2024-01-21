@@ -1142,5 +1142,19 @@ Text("Slightly raised pitch").speechAdjustedPitch(0.3)
 Text("Raised pitch").speechAdjustedPitch(1.0)
 ```
 
+### [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:))
+
+The [`speechAlwaysIncludesPunctuation`](https://developer.apple.com/documentation/swiftui/text/speechalwaysincludespunctuation(_:)) "sets whether VoiceOver should always speak all punctuation in the text view".
+
+When enabled, commas, apostrophes, etc. are announced by VoiceOver.
+
+```swift
+// Apostrophes, commas, semicolon, etc are all announced.
+Text("Includes punctuation: All the world's a stage, And all the men and women merely players;").speechAlwaysIncludesPunctuation(true)
+
+// The text is simply spoken without punctuation.
+Text("Does not include punctuation: All the world's a stage, And all the men and women merely players;").speechAlwaysIncludesPunctuation(false)
+```
+
 ## Technical Design
 TODO (Matt):
