@@ -1166,5 +1166,10 @@ When [speechSpellsOutCharacters](https://developer.apple.com/documentation/swift
 > * An acronym that isn’t a word, like APPL, spoken as “A-P-P-L”.
 > * A number representing a series of digits, like 25, spoken as “two-five” rather than “twenty-five”.
 
+```swift
+Text("APPL").speechSpellsOutCharacters(true)
+Text("125").speechSpellsOutCharacters(true)
+```
+
 ## Technical Design
 TODO (Matt):
