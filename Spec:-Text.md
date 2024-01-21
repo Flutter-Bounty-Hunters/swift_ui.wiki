@@ -1143,9 +1143,10 @@ VoiceOver changes the gestures you use to control your phone, the gestures you a
 Here, I share the VoiceOver gestures that you'll probably need to use to test our example app's accessibility.
 
 * jump to next and previous items: **swipe right and left**
-* select and speak item, e.g. select any item on the screen, and it will be spoken (but not activated, "clicked") by VoiceOver: **single tap**
+* select and speak item: **single tap**
 * activate item, e.g. "click" on a button to jump to the next screen, or open an application: **double tap**
-* access rotor: **rotate two fingers** on your screen as if you’re turning a dial, the rotor will show up. if you are happy with the selection (e.g. headings for testing the `accessibilityHeading` below), lift up your fingers
+* access rotor: **rotate two fingers** (as if you’re turning a dial)
+  * the rotor will show up, and you can switch between the rotor's options by rotating clockwise or counterclockwise. If you are happy with the selection (e.g. headings for testing the `accessibilityHeading` below), lift up your fingers.
 * jump to next or previous item depending on the rotor settings (e.g. jump to next heading): **swipe up and down**
 * scroll up or down one page: **three finger swipe up or down**
 * go to home: **drag one finger up from the bottom edge of the screen until you hear two rising tones**
@@ -1206,13 +1207,13 @@ Users with VoiceOver can [use the rotor](https://support.apple.com/guide/iphone/
 Text("Heading h1").accessibilityHeading(.h1).accessibilityAddTraits([.isHeader])
 ```
 
-For the headings to be recognized, I also had to add the [`accessibilityAddTraits`](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)) modifier.
+For the headings to be recognized, I also had to add the [`accessibilityAddTraits`](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)) modifier with the `.isHeader` value.
 
 Even though I expected, I didn't find a way to jump only between headers of the same level, and VoiceOver simply jumps from one heading to the next regardless of their level.
 
 ### `accessibilityLabel`
 
-When VoiceOver is supposed to announce an alternative instead of the `Text`'s content, you can use the [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko). It accepts simply string and localized strings, too.
+When VoiceOver is supposed to announce an alternative instead of the `Text`'s content, you can use the [`accessibilityLabel`](https://developer.apple.com/documentation/swiftui/text/accessibilitylabel(_:)-64xko). It accepts simple strings and localized strings, too.
 
 ```swift
 Text("Text with accessibility label").accessibilityLabel("If the text has an accessibility label, only the accessibility label is spoken by VoiceOver, the text itself is skipped.")
