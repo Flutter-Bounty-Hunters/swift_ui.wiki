@@ -1229,4 +1229,31 @@ There are, unfortunately, two modifiers that I couldn't understand how they work
 * [`accessibilityTextContentType `](https://developer.apple.com/documentation/swiftui/text/accessibilitytextcontenttype(_:)): assistive technologies are supposed to *"use this property to choose an appropriate way to output the text"*. Unfortunately, regardless of the accessibility text content type, the tests were always announced the same.
 
 ## Technical Design
-TODO (Matt):
+**IN PROGRESS**
+
+```
+class Text extends StatefulWidget {
+    const Text({
+      this.accessibility = defaultTextAccessibility,
+    });
+
+    final TextAccessibility accessibility;
+}
+
+/// The default [TextAccessibility] configuration for a [Text] widget when no accessibility
+/// configuration is provided.
+const defaultTextAccessibility = TextAccessibility();
+
+class TextAccessibility {
+    const TextAccessibility({/*...*/});
+
+    final double speechAdjustedPitch;
+    final bool speechAlwaysIncludesPunctuation;
+    final bool speechSpellsOutCharacters;
+    final AccessibilityHeading accessibilityHeading;
+    final Set<AccessibilityTrait> accessibilityTraits;
+    final String accessibilityLabel;
+    
+    // DIRECTION: Include equality override to avoid needless widget rebuilds
+}
+```
