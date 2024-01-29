@@ -1231,8 +1231,7 @@ There are, unfortunately, two modifiers that I couldn't understand how they work
 ## Technical Design
 **IN PROGRESS**
 
-```
-```
+```dart
 class Text extends StatefulWidget {
     /// Creates a [Text] widget that automatically attempts to localize the given
     /// [localizedTextKey].
@@ -1336,5 +1335,4 @@ class TextAccessibility {
     
     // DIRECTION: Include equality override to avoid needless widget rebuilds
 }
-```
 ```
