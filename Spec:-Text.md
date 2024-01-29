@@ -1236,6 +1236,9 @@ class Text extends StatefulWidget {
     /// Creates a [Text] widget that automatically attempts to localize the given
     /// [localizedTextKey].
     const Text(this.localizedTextKey, {
+      this.tableName,
+      this.bundle,
+      this.comment,
       this.accessibility = defaultTextAccessibility,
     }) : assert(localizedString == null), assert(text == null);
     
