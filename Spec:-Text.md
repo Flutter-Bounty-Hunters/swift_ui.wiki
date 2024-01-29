@@ -1232,13 +1232,93 @@ There are, unfortunately, two modifiers that I couldn't understand how they work
 **IN PROGRESS**
 
 ```
+```
 class Text extends StatefulWidget {
-    const Text({
+    /// Creates a [Text] widget that automatically attempts to localize the given
+    /// [localizedTextKey].
+    const Text(this.localizedTextKey, {
       this.accessibility = defaultTextAccessibility,
-    });
+    }) : assert(localizedString == null), assert(text == null);
+    
+    const Text.fromLocalizedString(this.localizedString, {
+      this.accessibility = defaultTextAccessibility,
+    }) : assert(localizedTextKey == null), assert(text == null);
+    
+    /// Creates a [Text] widget that displays the given [text] without any localization.
+    const Text.verbatim(String text, {
+      this.accessibility = defaultTextAccessibility,
+    }) : assert(localizedTextKey == null), assert(localizedString == null);
 
+    /// The name of a localized text key, which is used to lookup the actual content that's
+    /// displayed by this [Text] widget.
+    ///
+    /// If no corresponding localized content can be found, the [localizedTextKey] value is
+    /// displayed literally as text content.
+    final String? localizedTextKey;
+    
+    /// The localization table name to use for [localizedTextKey] lookup - uses the default
+    /// table if not provided.
+    // TODO: how does this relate to Flutter's localization system?
+    final String? tableName;
+    
+    /// The bundle containing the strings file for localization - defaults to the main bundle
+    /// if not provided.
+    // TODO: how does this relate to Flutter's localization system?
+    final String? bundle;
+    
+    /// Contextual information about the combination of the [localizedTextKey] and its
+    /// localized value.
+    final String? comment;
+    
+    /// Fully configured, localized text to display as the text content within this [Text] widget.
+    final LocalizedStringResource? localizedString;
+    
+    /// Non-localized text to display as content in this [Text] widget.
+    final String? text;
+    
+    /// The accessibility configuration for this [Text] widget.
     final TextAccessibility accessibility;
 }
+
+class LocalizedStringResource {
+    const LocalizedStringResource(this.key, {
+      this.defaultValue,
+      required this.locale,
+      this.table,
+      this.bundle,
+      this.comment,
+    });
+
+    /// The name of a localized text key, which is used to lookup the actual content associated
+    /// with this [LocalizedStringResource].
+    ///
+    /// If no corresponding localized content can be found, the [defaultValue] is used. If no
+    /// [defaultValue] is provided, the [key], itself, is used as the localized value.
+    final String key;
+    
+    /// The value to be used for this string when [key] doesn't map to any value in the
+    /// given localization table.
+    final String? defaultValue;
+    
+    /// The locale to use for localization lookup for this string.
+    final Locale locale;
+    
+    /// The localization table name to use for [localizedTextKey] lookup - uses the default
+    /// table if not provided.
+    // TODO: how does this relate to Flutter's localization system?
+    final String? table;
+    
+    /// The bundle containing the strings file for localization - defaults to the main bundle
+    /// if not provided.
+    // TODO: how does this relate to Flutter's localization system?
+    final String? bundle;
+    
+    /// Contextual information about the combination of the [localizedTextKey] and its
+    /// localized value.
+    final String? comment;
+}
+
+/// DIRECTION: Create an `AttributedString` class using `AttributedText` for implementation.
 
 /// The default [TextAccessibility] configuration for a [Text] widget when no accessibility
 /// configuration is provided.
@@ -1256,4 +1336,5 @@ class TextAccessibility {
     
     // DIRECTION: Include equality override to avoid needless widget rebuilds
 }
+```
 ```
