@@ -1,6 +1,3 @@
-## Technical Design
-**IN PROGRESS**
-
 Text Widget API:
 ```dart
 class Text extends StatefulWidget {
@@ -51,6 +48,29 @@ class Text extends StatefulWidget {
     
     /// The accessibility configuration for this [Text] widget.
     final TextAccessibility accessibility;
+    
+    final ShapeStyle foregroundStyle;
+    final ShapeStyle background;
+    
+    final SwiftUiFont? font;
+    final FontWeights? fontWeight;
+    final TextDecorations? decoration;
+    final FontDesigns? fontDesign;
+    final FontWidths? fontWidth;
+    
+    final TextStyles? style;
+    final DynamicTextSizes? dynamicTextSize;
+    final TextScale? scale;
+    final double? minimumScaleFactor;
+    final TruncationModes? truncationMode;
+    final double? kerning;
+    final bool allowsTightening;
+    
+    final double? baselineOffset;
+    
+    final int? lineLimit;
+    final double? lineSpacing;
+    final MultilineTextAlignments? multilineTextAlignment;
 }
 ```
 
