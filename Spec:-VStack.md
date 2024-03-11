@@ -15,4 +15,23 @@ TODO:
 TODO:
 
 # Technical Design
-TODO:
+```dart
+class VStack extends StatelessWidget {
+    const VStack(this.children, {
+      this.alignment = HorizontalAlignment.center,
+      this.spacing,
+    });
+
+    final HorizontalAlignment alignment;
+    final double? spacing;
+    final List<Widget> children;
+}
+
+enum HorizontalAlignment {
+    leading,
+    center,
+    trailing,
+    listRowSeparatorLeading,
+    listRowSeparatorTrailing,
+}
+```
